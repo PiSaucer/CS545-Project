@@ -1,0 +1,166 @@
+% COSC 545 - Final Project Proposal
+
+\documentclass[11pt,letterpaper]{article}
+% --------------------------------------------------
+% Packages and document layout
+% --------------------------------------------------
+\usepackage[margin=1in,headheight=14pt,headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,setspace,enumitem,booktabs,tabularx,array,titlesec,fancyhdr,lastpage,needspace}
+
+% --------------------------------------------------
+% Hyperlinks and references
+% --------------------------------------------------
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+% --------------------------------------------------
+% Typography and paragraph spacing
+% --------------------------------------------------
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist[itemize]{leftmargin=1.5em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\emergencystretch}{2em}
+
+% --------------------------------------------------
+% Section headings
+% --------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+% --------------------------------------------------
+% Page headers and page number
+% --------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small COSC 545 | Final Project Proposal}
+\fancyhead[R]{\small PyPI Adoption Research}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% --------------------------------------------------
+% PDF metadata
+% --------------------------------------------------
+\hypersetup{pdftitle={PyPI Adoption Research: Final Project Proposal},pdfauthor={Alan Saucer, Casey Collins, Greyson Wright, Hari Naicker}}
+% =============================================================================
+% Document
+% =============================================================================
+\begin{document}
+
+% --------------------------------------------------
+% Compact title block
+% --------------------------------------------------
+\thispagestyle{firstpage}
+\begin{center}
+{\Large\bfseries PyPI Adoption Research\par}
+\vspace{2pt}
+{Final Project Proposal\par}
+\vspace{5pt}
+{Alan Saucer, Casey Collins, Greyson Wright, Hari Naicker\par}
+\vspace{2pt}
+{COSC 545: Fundamentals of Digital Archeology\par}
+{October 22, 2026\par}
+\end{center}
+\vspace{2pt}
+
+% --------------------------------------------------
+% Objective
+% --------------------------------------------------
+\section{Objective}
+The objective of this project is to investigate how Python package adoption changes over time using download records from the Python Package Index (PyPI). In particular, how does download activity shift between versions after a new release. The primary research question is: \emph{How quickly do observed PyPI downloads shift from older package versions to newer versions after a release?}
+
+The plan is to compare version adoption patterns across selected packages and investigate how long older versions continue to receive downloads. In this project, ``adoption'' refers to the share of observed downloads attributed to a version, not the number of unique developers or actual installations.
+
+% --------------------------------------------------
+% Motivation
+% --------------------------------------------------
+\section{Motivation}
+PyPI distributes Python packages, and its download logs provide operational traces that can help reconstruct how software distribution changes over time. New releases do not necessarily replace older versions immediately. Compatibility requirements, dependencies, and automated systems may contribute to continued downloads of older versions.
+
+This connects to digital archeology because the records were generated through normal system operation rather than collected specifically for research. By recovering patterns from those traces, we can study changes in package distribution while considering missing context and uncertainty in the underlying data.
+
+% --------------------------------------------------
+% Data
+% --------------------------------------------------
+\section{Data}
+% Data Sources
+\subsection{Data Sources}
+We plan to use PyPI's public dataset in Google BigQuery \cite{pypi}. The two primary tables are \texttt{bigquery-public-data.pypi.file\_downloads} and \texttt{bigquery-public-data.pypi.distribution\_metadata}. The first contains individual observed package-file download events, including timestamps, project names, versions, and available client information. The second provides metadata about distributions, such as names, versions, descriptions, dependencies, and Python requirements.
+
+The records originate from PyPI's normal operations. Download logs are processed and streamed into BigQuery by the Linehaul infrastructure \cite{linehaul}. We will document the distinction between original download events and any aggregated records produced during our analysis.
+
+% Collection and Scale
+\subsection{Collection and Scale}
+We plan to query the data using SQL in BigQuery and process results using Python and Pandas. Instead of downloading the entire dataset, we will select packages and time windows and aggregate events by project, version, and day. We aim to process at least 50,000 underlying download events, and potentially more, depending on the selected scope and query costs. This is a target rather than a count already collected.
+
+Date-restricted queries and BigQuery dry runs will help estimate and control bytes scanned. We will retain the query definitions and extraction dates so that our analysis can be reproduced.
+
+% Challenges and Limitations
+\subsection{Challenges and Limitations}
+A download does not necessarily represent a unique developer, installation, or actual use. Automated builds, CI/CD pipelines, and mirrors can generate downloads, while caches and private distribution systems can hide activity from PyPI. Historical logging gaps may also affect comparisons \cite{pypi}.
+
+Our earlier exploration also showed that joining downloads to distribution metadata on project name and version alone can duplicate rows, since one release may have multiple distribution artifacts. We will validate the join keys and aggregate or deduplicate metadata as appropriate before calculating download totals.
+
+% --------------------------------------------------
+% Approach
+% --------------------------------------------------
+\section{Approach}
+First, we will select packages and identify relevant release periods. We will query and aggregate downloads by package, version, and date, then integrate distribution metadata and validate the resulting records. We will compare totals before and after joins to detect accidental duplication.
+
+Next, we will calculate each version's daily share of its package's observed downloads. Where the data supports it, we will measure the number of days after a release required for the new version to reach a defined share, such as 50\%, and compare this measure across releases and packages. We will also examine how long older versions continue to receive downloads. Python, Pandas, and plotting libraries will support the analysis and visualizations.
+
+Finally, we will check sensitivity to the chosen date windows and document how automated downloads, missing observations, and metadata quality limit interpretation. The goal is a reproducible analysis that goes beyond plotting raw counts.
+
+% --------------------------------------------------
+% Team Responsibilities (to be agreed upon as a team)
+% --------------------------------------------------
+\section{Team Responsibilities}
+\begin{itemize}
+    \item \textbf{Alan Saucer:} NumPy
+    \item \textbf{Casey Collins:} Transformers
+    \item \textbf{Greyson Wright:} Cryptography
+    \item \textbf{Hari Naicker:} Pandas
+\end{itemize}
+
+% --------------------------------------------------
+% Timeline and Milestones (dates to be confirmed)
+% --------------------------------------------------
+\section{Timeline and Milestones}
+\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.3in}@{}}
+\toprule
+\textbf{Milestone} & \textbf{Target date}\\
+\midrule
+Create individual Google Cloud projects for each package & 10/22/2026\\
+Accessing queried data using Python scripts & 10/27/2026\\
+Validate data between team members is consistent; also set working time period for download analysis & 10/29/2026\\
+Data processing and analysis & 11/05/2026\\
+Final presentation creation and practice & 11/10/2026\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% --------------------------------------------------
+% Expected Outcome
+% --------------------------------------------------
+\section{Expected Outcome}
+We expect to produce a reproducible data analysis of PyPI version adoption, including documented SQL queries, Python analysis code, validated package-version download summaries, visualizations, and a written explanation of findings. We will evaluate success by checking aggregate counts, ensuring metadata joins do not inflate totals, and determining whether the version-share measures provide meaningful comparisons across releases. Our conclusions will be limited to observed PyPI download activity rather than claims about unique users or installations.
+
+% --------------------------------------------------
+% References
+% --------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{pypi} Python Packaging Authority. \emph{Analyzing PyPI Package Downloads}. \url{https://packaging.python.org/en/latest/guides/analyzing-pypi-package-downloads/}.
+\bibitem{linehaul} Python Packaging Authority. \emph{Linehaul Cloud Function}. \url{https://github.com/pypa/linehaul-cloud-function/}.
+\end{thebibliography}
+% =============================================================================
+% End of proposal
+% =============================================================================
+\end{document}
