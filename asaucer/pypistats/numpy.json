@@ -1,0 +1,151 @@
+{
+  "package": "numpy",
+  "include_mirrors": false,
+  "results": {
+    "recent": {
+      "data": {
+        "last_day": 36484904,
+        "last_month": 802155590,
+        "last_week": 239271812
+      },
+      "package": "numpy",
+      "type": "recent_downloads"
+    },
+    "overall": {
+      "data": [
+        {
+          "category": "without_mirrors",
+          "downloads": 6478929998
+        }
+      ],
+      "package": "numpy",
+      "type": "overall_downloads"
+    },
+    "python_major": {
+      "data": [
+        {
+          "category": "2",
+          "downloads": 11056667
+        },
+        {
+          "category": "3",
+          "downloads": 6291424684
+        },
+        {
+          "category": "null",
+          "downloads": 176448647
+        }
+      ],
+      "package": "numpy",
+      "type": "python_major_downloads"
+    },
+    "python_minor": {
+      "data": [
+        {
+          "category": "2.6",
+          "downloads": 2
+        },
+        {
+          "category": "2.7",
+          "downloads": 11056663
+        },
+        {
+          "category": "2.8",
+          "downloads": 2
+        },
+        {
+          "category": "3.1",
+          "downloads": 310
+        },
+        {
+          "category": "3.10",
+          "downloads": 839130113
+        },
+        {
+          "category": "3.11",
+          "downloads": 1373153393
+        },
+        {
+          "category": "3.12",
+          "downloads": 1922142160
+        },
+        {
+          "category": "3.13",
+          "downloads": 873763531
+        },
+        {
+          "category": "3.14",
+          "downloads": 310266383
+        },
+        {
+          "category": "3.15",
+          "downloads": 2098301
+        },
+        {
+          "category": "3.16",
+          "downloads": 3260
+        },
+        {
+          "category": "3.3",
+          "downloads": 201
+        },
+        {
+          "category": "3.4",
+          "downloads": 8524
+        },
+        {
+          "category": "3.5",
+          "downloads": 1431576
+        },
+        {
+          "category": "3.6",
+          "downloads": 46675799
+        },
+        {
+          "category": "3.7",
+          "downloads": 141089354
+        },
+        {
+          "category": "3.8",
+          "downloads": 169288452
+        },
+        {
+          "category": "3.9",
+          "downloads": 612373327
+        },
+        {
+          "category": "null",
+          "downloads": 176448647
+        }
+      ],
+      "package": "numpy",
+      "type": "python_minor_downloads"
+    },
+    "system": {
+      "data": [
+        {
+          "category": "Darwin",
+          "downloads": 100308652
+        },
+        {
+          "category": "Linux",
+          "downloads": 6111706923
+        },
+        {
+          "category": "Windows",
+          "downloads": 214055491
+        },
+        {
+          "category": "null",
+          "downloads": 50828613
+        },
+        {
+          "category": "other",
+          "downloads": 2030319
+        }
+      ],
+      "package": "numpy",
+      "type": "system_downloads"
+    }
+  }
+}
