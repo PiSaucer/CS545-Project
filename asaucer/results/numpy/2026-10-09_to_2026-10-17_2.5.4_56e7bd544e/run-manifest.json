@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "skip_reason": null,
+  "package": "numpy",
+  "release": "2.5.4",
+  "installer": "all",
+  "start_date_utc": "2026-10-09",
+  "end_date_utc": "2026-10-17",
+  "window_days": 7,
+  "pre_days": 1,
+  "threshold_min_daily_downloads": 100,
+  "bigquery_source": "bigquery-public-data.pypi.file_downloads",
+  "source_csv": null,
+  "dry_run_estimated_gib": 8.301,
+  "actual_processed_gib": 8.301,
+  "max_gib": 10.0,
+  "artifact_filename_filter": false,
+  "installer_filter": false
+}
