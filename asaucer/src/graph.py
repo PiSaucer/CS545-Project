@@ -4,6 +4,11 @@
 
 import argparse
 import csv
+from collections import defaultdict
+from datetime import date, datetime
+import math
+
+from packaging.version import InvalidVersion, Version
 import json
 from pathlib import Path
 
@@ -36,7 +41,7 @@ def arguments():
     parser.add_argument(
         "--output",
         type=Path,
-        help="PNG output path (default: <run directory>/<package>-adoption.png)",
+        help="All-version PNG path; also exports PDF, PGF, and LaTeX inclusion snippets for each graph",
     )
     return parser.parse_args()
 
@@ -124,7 +129,7 @@ def load_results(run_dir):
         run_dir: Directory containing saved query.py outputs.
 
     Returns:
-        tuple: (package, daily_rows, summary_rows, manifest). CSV values
+        tuple: (package, daily_rows, summary_rows, manifest, version_rows). CSV values
             remain strings until plotting.
 
     Raises:
@@ -148,96 +153,186 @@ def load_results(run_dir):
     summaries = read_csv(summary_file)
     if not daily or not summaries:
         raise SystemExit(f"No release-adoption data to graph in {run_dir}")
-    return package, daily, summaries, manifest
+    version_file = run_dir / f"{package}-version-daily.csv"
+    if not version_file.is_file():
+        raise SystemExit(f"Missing per-version download data: {version_file}")
+    versions = read_csv(version_file)
+    if not versions:
+        raise SystemExit(f"No per-version download data in {version_file}")
+    return package, daily, summaries, manifest, versions
 
-def plot_adoption(path, package, daily, summaries, window_days, last=8):
-    """Save a headless plot of observed new-version download shares.
+def minor_version(version):
+    """Group valid versions by major.minor, retaining unknown labels separately."""
+    try:
+        parsed = Version(version)
+    except InvalidVersion:
+        return version or "Unknown version"
+    epoch = f"{parsed.epoch}!" if parsed.epoch else ""
+    return f"{epoch}{parsed.major}.{parsed.minor}"
 
-    Args:
-        path: Output image path; missing parent directories are created.
-        package: Package name displayed in the title.
-        daily: Daily rows with release_version, days_after_release,
-            new_share_pct, and older_share_pct.
-        summaries: Release summaries in chronological order, with release_version
-            and release_date.
-        window_days: Maximum number of full post-release days shown on the x-axis.
-        last: Positive maximum number of recent summary rows to select.
 
-    Returns:
-        Path: Output image path after saving the figure.
+def add_pre_release_days(daily, summaries, version_rows, releases):
+    """Add observed baseline days using the query's release-time classification."""
+    release_times = {
+        row["version"]: datetime.fromisoformat(row["released_at"].replace("Z", "+00:00"))
+        for row in releases
+    }
+    by_date = defaultdict(lambda: defaultdict(int))
+    for row in version_rows:
+        by_date[row["date"]][row["package_version"]] += int(row["downloads"])
+    expanded = list(daily)
+    for item in summaries:
+        version = item["release_version"]
+        released = date.fromisoformat(item["release_date"])
+        release_time = release_times[version]
+        for day, counts in sorted(by_date.items()):
+            offset = (date.fromisoformat(day) - released).days
+            if offset >= 0:
+                continue
+            total = sum(counts.values())
+            older = sum(
+                count for v, count in counts.items()
+                if v != version and v in release_times and release_times[v] < release_time
+            )
+            expanded.append({
+                "release_version": version, "date": day, "days_after_release": offset,
+                "new_share_pct": 100 * counts.get(version, 0) / total if total else None,
+                "older_share_pct": 100 * older / total if total else None,
+            })
+    return expanded
 
-    Raises:
-        SystemExit: If matplotlib is unavailable or no selected release has
-            a full post-release day with a new-version share.
-        KeyError: If required row fields are missing.
-        ValueError: If numeric fields or plot settings are invalid.
-        OSError: If the destination cannot be created or written.
+
+def plot_adoption(path, package, daily, summaries, window_days, last=8, *, version_rows, mode="versions"):
+    """Save white-background charts of individual, minor, or comparison shares.
+
+    Each selected release gets a panel with day zero on its UTC release date.
+    Shares use all downloads on that date, including unknown version values.
+    Missing versions on an observed date have zero downloads; dates with no
+    downloads remain gaps. Minor groups below 1% on every day are hidden,
+    except the tracked group. All panels include observed baseline days.
     """
     try:
         import matplotlib
 
-        # Render on machines without a display, including remote query hosts.
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError as exc:
-        raise SystemExit(
-            "Graphing requires matplotlib: pip install matplotlib"
-        ) from exc
+        raise SystemExit("Graphing requires matplotlib: pip install matplotlib") from exc
 
-    fig, ax = plt.subplots(figsize=(10, 6))
-    shown = 0
+    if mode not in ("versions", "minor", "comparison"):
+        raise ValueError(f"Unknown graph mode: {mode}")
+    downloads = defaultdict(lambda: defaultdict(int))
+    for row in version_rows:
+        version = row["package_version"] or "Unknown version"
+        if mode == "minor":
+            version = minor_version(version)
+        downloads[row["date"]][version] += int(row["downloads"])
+    totals = {date: sum(counts.values()) for date, counts in downloads.items()}
+    panels = []
     for item in summaries[-last:]:
-        version = item["release_version"]
         points = sorted(
-            (
-                (
-                    int(r["days_after_release"]),
-                    parse_share(r["new_share_pct"]),
-                    parse_share(r["older_share_pct"]),
-                )
-                for r in daily
-                if r["release_version"] == version
-            ),
-            key=lambda row: row[0],
+            (int(row["days_after_release"]), row["date"])
+            for row in daily
+            if row["release_version"] == item["release_version"]
+            and int(row["days_after_release"]) <= int(window_days)
         )
-        # Day zero is partial; missing shares are not zero-download shares.
-        points = [point for point in points if point[0] >= 1 and point[1] is not None]
-        if not points:
-            continue
-        (line,) = ax.plot(
-            [p[0] for p in points],
-            [p[1] for p in points],
-            marker=".",
-            label=f"{version} ({item['release_date']})",
+        if any(totals.get(date, 0) > 0 for _, date in points):
+            panels.append((item, points))
+    if not panels:
+        raise SystemExit("No observed days with download data to graph")
+
+    dates = {date for _, points in panels for _, date in points}
+    version_totals = defaultdict(int)
+    for date in dates:
+        for version, count in downloads[date].items():
+            version_totals[version] += count
+    versions = sorted(version_totals, key=lambda version: (-version_totals[version], version))
+    if mode == "minor":
+        tracked_groups = {minor_version(item["release_version"]) for item, _ in panels}
+        versions = [
+            version for version in versions
+            if version in tracked_groups or any(
+                totals.get(day, 0) > 0 and 100 * downloads[day].get(version, 0) / totals[day] >= 1
+                for day in dates
+            )
+        ]
+    if mode == "comparison":
+        versions = ["New version", "Older versions"]
+    legend_columns = min(8, len(versions) + 1)
+    legend_height = 0.18 * math.ceil((len(versions) + 1) / legend_columns) + 0.3
+    height = 5 * len(panels) + legend_height
+    fig, axes = plt.subplots(len(panels), 1, figsize=(12, height), squeeze=False)
+    fig.set_facecolor("white")
+    colors = plt.get_cmap("tab20")
+    comparison_fields = {
+        "New version": "new_share_pct",
+        "Older versions": "older_share_pct",
+    }
+    title = {"versions": "version", "minor": "minor-version", "comparison": "new versus older version"}[mode]
+    for ax, (item, points) in zip(axes[:, 0], panels):
+        ax.set_facecolor("white")
+        comparison_rows = {
+            row["date"]: row for row in daily
+            if row["release_version"] == item["release_version"]
+        }
+        tracked_version = (
+            "New version" if mode == "comparison"
+            else minor_version(item["release_version"]) if mode == "minor"
+            else item["release_version"]
         )
-        # A single selected release also shows the older-version comparison.
-        if len(summaries[-last:]) == 1:
-            old_points = [p for p in points if p[2] is not None]
-            if old_points:
-                ax.plot(
-                    [p[0] for p in old_points],
-                    [p[2] for p in old_points],
-                    linestyle="--",
-                    color=line.get_color(),
-                    label="Older versions",
-                )
-        shown += 1
-    if not shown:
-        plt.close(fig)
-        raise SystemExit("No full post-release days with download data to graph")
-    ax.axhline(50, linestyle="--", linewidth=1, color="gray", label="50% threshold")
-    ax.set(
-        xlabel="Full UTC days after release",
-        ylabel="Version share of all observed package downloads (%)",
-        title=f"{package}: observed new-version download share",
-        xlim=(1, max(2, int(window_days))),
-        ylim=(0, 100),
-    )
-    ax.grid(alpha=0.25)
-    ax.legend(fontsize=8)
-    fig.tight_layout()
+        for index, version in enumerate(versions):
+            tracked = version == tracked_version
+            shares = [
+                100 * downloads[date].get(version, 0) / totals[date]
+                if totals.get(date, 0) > 0 else float("nan")
+                for _, date in points
+            ]
+            if mode == "comparison":
+                shares = [
+                    parse_share(comparison_rows[date][comparison_fields[version]])
+                    for _, date in points
+                ]
+            ax.plot(
+                [day for day, _ in points], shares,
+                color=("tab:blue" if tracked else "tab:orange") if mode == "comparison" else colors(index % 20),
+                linestyle=("-", "--", "-.", ":")[(index // 20) % 4],
+                marker="o",
+                markersize=7 if mode == "comparison" else (5 if tracked else 3),
+                linewidth=3 if tracked or mode == "comparison" else 1.2,
+                zorder=4 if tracked else 2,
+                label=version,
+            )
+        ax.axhline(50, linestyle="--", linewidth=1, color="gray", label="50% threshold")
+        ax.set(
+            xlabel=f"UTC days relative to release (day 0 = {item['release_date']})",
+            ylabel="Share of all observed downloads (%)",
+            title=f"{package}: {title} download shares around {item['release_version']} ({item['release_date']})",
+            xlim=(min(0, min(day for day, _ in points)), max(2, int(window_days))),
+            ylim=(0, 100),
+        )
+        ax.axvline(0, color="gray", linestyle=":", linewidth=1)
+        if mode == "minor":
+            ax.text(0.01, 0.97, "Groups below 1% throughout hidden; tracked group retained",
+                    transform=ax.transAxes, va="top", fontsize=8, color="dimgray")
+        ax.grid(alpha=0.25)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=legend_columns, fontsize=8, frameon=False)
+    fig.tight_layout(rect=(0, legend_height / height, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=160)
+    fig.savefig(path, dpi=160, transparent=False, facecolor="white")
+    # PDF embeds vector artwork; PGF lets LaTeX typeset the chart itself.
+    fig.savefig(path.with_suffix(".pdf"), transparent=False, facecolor="white")
+    with matplotlib.rc_context({"pgf.texsystem": "pdflatex", "pgf.rcfonts": False}):
+        fig.savefig(path.with_suffix(".pgf"), transparent=False, facecolor="white")
+    latex = (
+        "% Requires \\usepackage{graphicx}; place beside the exported PDF.\n"
+        "% For PGF instead, load \\usepackage{pgf} and input the .pgf file.\n"
+        "\\begin{figure}[htbp]\n"
+        "  \\centering\n"
+        f"  \\includegraphics[width=\\linewidth]{{\\detokenize{{{path.with_suffix('.pdf').name}}}}}\n"
+        "\\end{figure}\n"
+    )
+    path.with_suffix(".tex").write_text(latex, encoding="utf-8")
     plt.close(fig)
     return path
 
@@ -262,14 +357,22 @@ def main():
     if args.last < 1:
         raise SystemExit("--last must be a positive integer")
     run_dir = resolve_run(args.results)
-    package, daily, summaries, manifest = load_results(run_dir)
+    package, daily, summaries, manifest, version_rows = load_results(run_dir)
     output = (
         args.output.expanduser().resolve()
         if args.output
         else run_dir / f"{package}-adoption.png"
     )
-    plot_adoption(output, package, daily, summaries, manifest.get("window_days", 30), args.last)
-    print(f"Graph saved to {output}")
+    releases = json.loads((run_dir / f"{package}-releases.json").read_text(encoding="utf-8"))["releases"]
+    expanded_daily = add_pre_release_days(daily, summaries, version_rows, releases)
+    for mode, suffix in (("versions", ""), ("comparison", "-comparison"), ("minor", "-minor")):
+        destination = output.with_name(f"{output.stem}{suffix}{output.suffix}")
+        plot_adoption(
+            destination, package, expanded_daily, summaries,
+            manifest.get("window_days", 30), args.last,
+            version_rows=version_rows, mode=mode,
+        )
+        print(f"Graph saved to {destination} (plus .pdf, .pgf, and .tex)")
 
 if __name__ == "__main__":
     main()
