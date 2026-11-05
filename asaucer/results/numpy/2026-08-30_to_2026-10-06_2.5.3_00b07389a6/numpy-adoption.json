@@ -1,0 +1,57 @@
+{
+  "package": "numpy",
+  "installer": "all",
+  "date_range_utc": {
+    "start": "2026-08-30",
+    "end": "2026-10-06"
+  },
+  "scope": "Distribution-file requests ending in .whl, .tar.gz, or .zip",
+  "definition": "New = target version; older = versions with earlier PyPI first-file upload; other = remaining versions; denominator = all observed package downloads.",
+  "threshold_basis": "First complete UTC day after release (day 1 onward) with at least min_daily_downloads whose target-version share reaches the stated percentage.",
+  "threshold_min_daily_downloads": 100,
+  "release_window_days": 30,
+  "observed_downloads": 1019923253,
+  "release_count": 1,
+  "release_results": [
+    {
+      "release_version": "2.5.3",
+      "release_timestamp_utc": "2026-09-06T16:24:29.244371+00:00",
+      "release_date": "2026-09-06",
+      "previous_stable_version": "2.5.2",
+      "next_stable_version": "2.5.4",
+      "next_stable_release_date": "2026-10-10",
+      "all_artifacts_yanked_at_retrieval": false,
+      "baseline_days_in_query": 7,
+      "baseline_total_downloads": 175650135,
+      "baseline_previous_stable_share_pct": 22.586,
+      "baseline_older_versions_share_pct": 100.0,
+      "censor_reason": "complete",
+      "full_days_observed": 30,
+      "qualifying_days": 30,
+      "no_download_days": 0,
+      "days_to_25_pct": 13,
+      "days_to_50_pct": null,
+      "days_to_75_pct": null,
+      "new_share_day1_pct": 22.948,
+      "new_share_day7_pct": 24.694,
+      "new_share_day14_pct": 24.314,
+      "new_share_day30_pct": 29.068,
+      "older_share_day1_pct": 77.052,
+      "older_share_day7_pct": 75.306,
+      "older_share_day14_pct": 75.686,
+      "older_share_day30_pct": 70.932,
+      "older_share_first_7_observed_days_pct": 77.212,
+      "last_day_older_downloads_observed": 30
+    }
+  ],
+  "metadata_source": "https://pypi.org/simple/numpy/",
+  "metadata_retrieved_at": "2026-11-05T17:49:26.549656+00:00",
+  "analysis_utc": "2026-11-05T17:49:32.127056+00:00",
+  "download_source": "bigquery-public-data.pypi.file_downloads",
+  "query_parameters": {
+    "start_date": "2026-08-30",
+    "end_date": "2026-10-06",
+    "package": "numpy",
+    "installer": "all"
+  }
+}

@@ -1,0 +1,974 @@
+{
+  "source": "https://pypi.org/simple/numpy/",
+  "retrieved_at": "2026-11-05T18:13:26.598105+00:00",
+  "package": "numpy",
+  "skipped_artifacts": 34,
+  "releases": [
+    {
+      "version": "1.3.0",
+      "released_at": "2009-04-06T06:19:25.098717+00:00",
+      "yanked": false,
+      "artifact_count": 1,
+      "not_yanked_artifacts": 1
+    },
+    {
+      "version": "1.4.1",
+      "released_at": "2010-04-24T16:30:04.598432+00:00",
+      "yanked": false,
+      "artifact_count": 1,
+      "not_yanked_artifacts": 1
+    },
+    {
+      "version": "1.5.0",
+      "released_at": "2010-09-15T14:44:53.723687+00:00",
+      "yanked": false,
+      "artifact_count": 1,
+      "not_yanked_artifacts": 1
+    },
+    {
+      "version": "1.5.1",
+      "released_at": "2010-11-18T14:16:58.801332+00:00",
+      "yanked": false,
+      "artifact_count": 2,
+      "not_yanked_artifacts": 2
+    },
+    {
+      "version": "1.6.0",
+      "released_at": "2011-05-14T12:01:38.583185+00:00",
+      "yanked": false,
+      "artifact_count": 7,
+      "not_yanked_artifacts": 7
+    },
+    {
+      "version": "1.6.1",
+      "released_at": "2011-07-24T17:59:40.977602+00:00",
+      "yanked": false,
+      "artifact_count": 7,
+      "not_yanked_artifacts": 7
+    },
+    {
+      "version": "1.6.2",
+      "released_at": "2012-05-20T11:37:23.265916+00:00",
+      "yanked": false,
+      "artifact_count": 7,
+      "not_yanked_artifacts": 7
+    },
+    {
+      "version": "1.7.0",
+      "released_at": "2013-02-12T05:09:27.275453+00:00",
+      "yanked": false,
+      "artifact_count": 8,
+      "not_yanked_artifacts": 8
+    },
+    {
+      "version": "1.7.1",
+      "released_at": "2013-04-07T08:03:54.880648+00:00",
+      "yanked": false,
+      "artifact_count": 12,
+      "not_yanked_artifacts": 12
+    },
+    {
+      "version": "1.8.0",
+      "released_at": "2013-10-30T22:34:42.018079+00:00",
+      "yanked": false,
+      "artifact_count": 8,
+      "not_yanked_artifacts": 8
+    },
+    {
+      "version": "1.7.2",
+      "released_at": "2013-12-31T14:48:32.487228+00:00",
+      "yanked": false,
+      "artifact_count": 8,
+      "not_yanked_artifacts": 8
+    },
+    {
+      "version": "1.8.1",
+      "released_at": "2014-03-25T23:19:20.448156+00:00",
+      "yanked": false,
+      "artifact_count": 11,
+      "not_yanked_artifacts": 11
+    },
+    {
+      "version": "1.8.2",
+      "released_at": "2014-08-09T12:19:55.548631+00:00",
+      "yanked": false,
+      "artifact_count": 11,
+      "not_yanked_artifacts": 11
+    },
+    {
+      "version": "1.9.0",
+      "released_at": "2014-09-07T09:55:54.185020+00:00",
+      "yanked": false,
+      "artifact_count": 12,
+      "not_yanked_artifacts": 12
+    },
+    {
+      "version": "1.9.1",
+      "released_at": "2014-11-02T13:20:14.280013+00:00",
+      "yanked": false,
+      "artifact_count": 12,
+      "not_yanked_artifacts": 12
+    },
+    {
+      "version": "1.9.2",
+      "released_at": "2015-03-01T20:07:54.195939+00:00",
+      "yanked": false,
+      "artifact_count": 12,
+      "not_yanked_artifacts": 12
+    },
+    {
+      "version": "1.9.3",
+      "released_at": "2015-09-21T23:41:52.748075+00:00",
+      "yanked": false,
+      "artifact_count": 13,
+      "not_yanked_artifacts": 13
+    },
+    {
+      "version": "1.10.0.post2",
+      "released_at": "2015-10-07T19:45:54.972584+00:00",
+      "yanked": false,
+      "artifact_count": 2,
+      "not_yanked_artifacts": 2
+    },
+    {
+      "version": "1.10.1",
+      "released_at": "2015-10-12T16:10:30.947199+00:00",
+      "yanked": false,
+      "artifact_count": 13,
+      "not_yanked_artifacts": 13
+    },
+    {
+      "version": "1.10.2",
+      "released_at": "2015-12-14T20:43:20.783974+00:00",
+      "yanked": false,
+      "artifact_count": 13,
+      "not_yanked_artifacts": 13
+    },
+    {
+      "version": "1.10.4",
+      "released_at": "2016-01-07T02:41:56.174644+00:00",
+      "yanked": false,
+      "artifact_count": 19,
+      "not_yanked_artifacts": 19
+    },
+    {
+      "version": "1.11.0",
+      "released_at": "2016-03-27T20:25:47.051006+00:00",
+      "yanked": false,
+      "artifact_count": 16,
+      "not_yanked_artifacts": 16
+    },
+    {
+      "version": "1.10.3",
+      "released_at": "2016-04-20T03:58:58.733468+00:00",
+      "yanked": false,
+      "artifact_count": 7,
+      "not_yanked_artifacts": 7
+    },
+    {
+      "version": "1.10.0",
+      "released_at": "2016-04-20T04:13:06.946151+00:00",
+      "yanked": false,
+      "artifact_count": 7,
+      "not_yanked_artifacts": 7
+    },
+    {
+      "version": "1.11.1",
+      "released_at": "2016-06-26T13:55:46.843476+00:00",
+      "yanked": false,
+      "artifact_count": 19,
+      "not_yanked_artifacts": 19
+    },
+    {
+      "version": "1.11.2",
+      "released_at": "2016-10-04T00:45:34.536361+00:00",
+      "yanked": false,
+      "artifact_count": 19,
+      "not_yanked_artifacts": 19
+    },
+    {
+      "version": "1.11.3",
+      "released_at": "2016-12-19T00:32:04.109494+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.12.0",
+      "released_at": "2017-01-15T22:59:45.487262+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.12.1",
+      "released_at": "2017-03-18T16:38:00.216686+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.13.0",
+      "released_at": "2017-06-07T18:25:44.233703+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.13.1",
+      "released_at": "2017-07-07T01:00:08.642957+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.13.3",
+      "released_at": "2017-09-29T22:36:56.687439+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.14.0",
+      "released_at": "2018-01-06T23:35:53.601039+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.14.1",
+      "released_at": "2018-02-21T00:18:25.841764+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.14.2",
+      "released_at": "2018-03-12T17:49:21.097326+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.14.3",
+      "released_at": "2018-04-28T15:56:12.867128+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.14.4",
+      "released_at": "2018-06-06T17:00:59.759569+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.14.5",
+      "released_at": "2018-06-12T22:28:32.345187+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.15.0",
+      "released_at": "2018-07-23T16:03:25.445499+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.15.1",
+      "released_at": "2018-08-21T19:28:58.028359+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.15.2",
+      "released_at": "2018-09-23T12:12:14.166931+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.14.6",
+      "released_at": "2018-09-23T16:50:37.374358+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.15.3",
+      "released_at": "2018-10-22T17:10:58.473781+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.15.4",
+      "released_at": "2018-11-04T16:20:32.088397+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.16.0",
+      "released_at": "2019-01-14T02:39:58.065461+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.16.1",
+      "released_at": "2019-01-31T23:13:15.370526+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.16.2",
+      "released_at": "2019-02-26T19:10:02.484594+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.16.3",
+      "released_at": "2019-04-22T01:23:42.415945+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.16.4",
+      "released_at": "2019-05-28T18:53:17.368073+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.17.0",
+      "released_at": "2019-07-26T18:16:22.344976+00:00",
+      "yanked": false,
+      "artifact_count": 16,
+      "not_yanked_artifacts": 16
+    },
+    {
+      "version": "1.17.1",
+      "released_at": "2019-08-27T00:20:20.120947+00:00",
+      "yanked": false,
+      "artifact_count": 16,
+      "not_yanked_artifacts": 16
+    },
+    {
+      "version": "1.16.5",
+      "released_at": "2019-08-28T01:11:32.963476+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.17.2",
+      "released_at": "2019-09-07T00:00:13.016768+00:00",
+      "yanked": false,
+      "artifact_count": 16,
+      "not_yanked_artifacts": 16
+    },
+    {
+      "version": "1.17.3",
+      "released_at": "2019-10-17T14:39:53.130305+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.17.4",
+      "released_at": "2019-11-11T01:49:18.515066+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.18.0",
+      "released_at": "2019-12-22T15:32:32.898512+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.16.6",
+      "released_at": "2019-12-29T22:23:23.324959+00:00",
+      "yanked": false,
+      "artifact_count": 23,
+      "not_yanked_artifacts": 23
+    },
+    {
+      "version": "1.17.5",
+      "released_at": "2020-01-01T16:56:30.998785+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.18.1",
+      "released_at": "2020-01-06T21:53:39.363138+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.18.2",
+      "released_at": "2020-03-17T16:36:47.804465+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.18.3",
+      "released_at": "2020-04-19T19:56:51.761814+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.18.4",
+      "released_at": "2020-05-03T15:18:15.269722+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.18.5",
+      "released_at": "2020-06-04T00:10:51.562807+00:00",
+      "yanked": false,
+      "artifact_count": 21,
+      "not_yanked_artifacts": 21
+    },
+    {
+      "version": "1.19.0",
+      "released_at": "2020-06-20T20:14:54.337985+00:00",
+      "yanked": false,
+      "artifact_count": 26,
+      "not_yanked_artifacts": 26
+    },
+    {
+      "version": "1.19.1",
+      "released_at": "2020-07-21T20:54:49.738073+00:00",
+      "yanked": false,
+      "artifact_count": 26,
+      "not_yanked_artifacts": 26
+    },
+    {
+      "version": "1.19.2",
+      "released_at": "2020-09-10T17:48:12.682501+00:00",
+      "yanked": false,
+      "artifact_count": 26,
+      "not_yanked_artifacts": 26
+    },
+    {
+      "version": "1.19.3",
+      "released_at": "2020-10-29T01:08:10.847529+00:00",
+      "yanked": false,
+      "artifact_count": 34,
+      "not_yanked_artifacts": 34
+    },
+    {
+      "version": "1.19.4",
+      "released_at": "2020-11-02T15:46:22.539624+00:00",
+      "yanked": false,
+      "artifact_count": 34,
+      "not_yanked_artifacts": 34
+    },
+    {
+      "version": "1.19.5",
+      "released_at": "2021-01-05T17:19:38.152665+00:00",
+      "yanked": false,
+      "artifact_count": 34,
+      "not_yanked_artifacts": 34
+    },
+    {
+      "version": "1.20.0",
+      "released_at": "2021-01-30T19:35:22.261149+00:00",
+      "yanked": false,
+      "artifact_count": 24,
+      "not_yanked_artifacts": 24
+    },
+    {
+      "version": "1.20.1",
+      "released_at": "2021-02-07T20:27:20.715020+00:00",
+      "yanked": false,
+      "artifact_count": 24,
+      "not_yanked_artifacts": 24
+    },
+    {
+      "version": "1.20.2",
+      "released_at": "2021-03-27T22:16:26.599131+00:00",
+      "yanked": false,
+      "artifact_count": 24,
+      "not_yanked_artifacts": 24
+    },
+    {
+      "version": "1.20.3",
+      "released_at": "2021-05-10T15:17:40.190393+00:00",
+      "yanked": false,
+      "artifact_count": 24,
+      "not_yanked_artifacts": 24
+    },
+    {
+      "version": "1.21.0",
+      "released_at": "2021-06-22T13:39:59.699188+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.21.1",
+      "released_at": "2021-07-18T19:37:41.147001+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.21.2",
+      "released_at": "2021-08-15T20:07:03.361113+00:00",
+      "yanked": false,
+      "artifact_count": 30,
+      "not_yanked_artifacts": 30
+    },
+    {
+      "version": "1.21.3",
+      "released_at": "2021-10-20T20:17:59.602416+00:00",
+      "yanked": false,
+      "artifact_count": 33,
+      "not_yanked_artifacts": 33
+    },
+    {
+      "version": "1.21.4",
+      "released_at": "2021-11-05T01:20:44.695026+00:00",
+      "yanked": false,
+      "artifact_count": 30,
+      "not_yanked_artifacts": 30
+    },
+    {
+      "version": "1.21.5",
+      "released_at": "2021-12-19T23:58:44.615292+00:00",
+      "yanked": false,
+      "artifact_count": 30,
+      "not_yanked_artifacts": 30
+    },
+    {
+      "version": "1.22.0",
+      "released_at": "2021-12-31T20:32:18.055882+00:00",
+      "yanked": false,
+      "artifact_count": 22,
+      "not_yanked_artifacts": 22
+    },
+    {
+      "version": "1.22.1",
+      "released_at": "2022-01-14T18:52:16.369571+00:00",
+      "yanked": false,
+      "artifact_count": 22,
+      "not_yanked_artifacts": 22
+    },
+    {
+      "version": "1.22.2",
+      "released_at": "2022-02-04T00:30:48.962221+00:00",
+      "yanked": false,
+      "artifact_count": 19,
+      "not_yanked_artifacts": 19
+    },
+    {
+      "version": "1.22.3",
+      "released_at": "2022-03-07T22:39:39.822214+00:00",
+      "yanked": false,
+      "artifact_count": 20,
+      "not_yanked_artifacts": 20
+    },
+    {
+      "version": "1.21.6",
+      "released_at": "2022-04-12T14:48:15.695596+00:00",
+      "yanked": false,
+      "artifact_count": 31,
+      "not_yanked_artifacts": 31
+    },
+    {
+      "version": "1.22.4",
+      "released_at": "2022-05-20T20:50:53.578694+00:00",
+      "yanked": false,
+      "artifact_count": 22,
+      "not_yanked_artifacts": 22
+    },
+    {
+      "version": "1.23.0",
+      "released_at": "2022-06-22T22:13:34.426695+00:00",
+      "yanked": false,
+      "artifact_count": 22,
+      "not_yanked_artifacts": 22
+    },
+    {
+      "version": "1.23.1",
+      "released_at": "2022-07-09T01:07:24.593590+00:00",
+      "yanked": false,
+      "artifact_count": 22,
+      "not_yanked_artifacts": 22
+    },
+    {
+      "version": "1.23.2",
+      "released_at": "2022-08-14T00:14:09.173414+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.23.3",
+      "released_at": "2022-09-09T17:48:27.159123+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.23.4",
+      "released_at": "2022-10-12T14:42:05.424357+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.23.5",
+      "released_at": "2022-11-20T01:21:22.661546+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.24.0",
+      "released_at": "2022-12-18T17:53:12.273343+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.24.1",
+      "released_at": "2022-12-26T13:37:55.240563+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.24.2",
+      "released_at": "2023-02-05T19:45:29.320338+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.24.3",
+      "released_at": "2023-04-22T21:29:36.764975+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.25.0",
+      "released_at": "2023-06-17T14:38:18.191717+00:00",
+      "yanked": false,
+      "artifact_count": 25,
+      "not_yanked_artifacts": 25
+    },
+    {
+      "version": "1.24.4",
+      "released_at": "2023-06-26T13:22:33.184535+00:00",
+      "yanked": false,
+      "artifact_count": 28,
+      "not_yanked_artifacts": 28
+    },
+    {
+      "version": "1.25.1",
+      "released_at": "2023-07-08T21:38:33.449846+00:00",
+      "yanked": false,
+      "artifact_count": 25,
+      "not_yanked_artifacts": 25
+    },
+    {
+      "version": "1.25.2",
+      "released_at": "2023-07-31T14:50:49.761194+00:00",
+      "yanked": false,
+      "artifact_count": 25,
+      "not_yanked_artifacts": 25
+    },
+    {
+      "version": "1.26.0",
+      "released_at": "2023-09-16T19:58:18.591674+00:00",
+      "yanked": false,
+      "artifact_count": 32,
+      "not_yanked_artifacts": 32
+    },
+    {
+      "version": "1.26.1",
+      "released_at": "2023-10-14T19:39:25.820070+00:00",
+      "yanked": false,
+      "artifact_count": 32,
+      "not_yanked_artifacts": 32
+    },
+    {
+      "version": "1.26.2",
+      "released_at": "2023-11-12T22:51:49.818678+00:00",
+      "yanked": false,
+      "artifact_count": 36,
+      "not_yanked_artifacts": 36
+    },
+    {
+      "version": "1.26.3",
+      "released_at": "2024-01-02T22:20:37.359401+00:00",
+      "yanked": false,
+      "artifact_count": 36,
+      "not_yanked_artifacts": 36
+    },
+    {
+      "version": "1.26.4",
+      "released_at": "2024-02-05T23:48:01.194769+00:00",
+      "yanked": false,
+      "artifact_count": 36,
+      "not_yanked_artifacts": 36
+    },
+    {
+      "version": "2.0.0",
+      "released_at": "2024-06-16T13:06:46.930043+00:00",
+      "yanked": false,
+      "artifact_count": 45,
+      "not_yanked_artifacts": 45
+    },
+    {
+      "version": "2.0.1",
+      "released_at": "2024-07-21T13:29:55.558361+00:00",
+      "yanked": false,
+      "artifact_count": 45,
+      "not_yanked_artifacts": 45
+    },
+    {
+      "version": "2.1.0",
+      "released_at": "2024-08-18T21:39:07.105191+00:00",
+      "yanked": false,
+      "artifact_count": 52,
+      "not_yanked_artifacts": 52
+    },
+    {
+      "version": "2.0.2",
+      "released_at": "2024-08-26T20:04:14.625862+00:00",
+      "yanked": false,
+      "artifact_count": 45,
+      "not_yanked_artifacts": 45
+    },
+    {
+      "version": "2.1.1",
+      "released_at": "2024-09-03T15:01:06.905664+00:00",
+      "yanked": false,
+      "artifact_count": 53,
+      "not_yanked_artifacts": 53
+    },
+    {
+      "version": "2.1.2",
+      "released_at": "2024-10-05T18:28:18.443739+00:00",
+      "yanked": false,
+      "artifact_count": 53,
+      "not_yanked_artifacts": 53
+    },
+    {
+      "version": "2.1.3",
+      "released_at": "2024-11-02T17:30:37.354009+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.2.0",
+      "released_at": "2024-12-08T15:20:47.292582+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.2.1",
+      "released_at": "2024-12-21T20:29:57.832822+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.2.2",
+      "released_at": "2025-01-18T22:56:28.939363+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.2.3",
+      "released_at": "2025-02-13T16:41:34.557908+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.2.4",
+      "released_at": "2025-03-16T18:02:13.017640+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.2.5",
+      "released_at": "2025-04-19T22:31:01.142106+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.2.6",
+      "released_at": "2025-05-17T21:27:58.555672+00:00",
+      "yanked": false,
+      "artifact_count": 55,
+      "not_yanked_artifacts": 55
+    },
+    {
+      "version": "2.3.0",
+      "released_at": "2025-06-07T14:36:52.067369+00:00",
+      "yanked": false,
+      "artifact_count": 51,
+      "not_yanked_artifacts": 51
+    },
+    {
+      "version": "2.3.1",
+      "released_at": "2025-06-21T11:47:47.570483+00:00",
+      "yanked": false,
+      "artifact_count": 51,
+      "not_yanked_artifacts": 51
+    },
+    {
+      "version": "2.3.2",
+      "released_at": "2025-07-24T20:24:35.214147+00:00",
+      "yanked": false,
+      "artifact_count": 74,
+      "not_yanked_artifacts": 74
+    },
+    {
+      "version": "2.3.3",
+      "released_at": "2025-09-09T15:56:02.094369+00:00",
+      "yanked": false,
+      "artifact_count": 74,
+      "not_yanked_artifacts": 74
+    },
+    {
+      "version": "2.3.4",
+      "released_at": "2025-10-15T16:15:19.012032+00:00",
+      "yanked": false,
+      "artifact_count": 74,
+      "not_yanked_artifacts": 74
+    },
+    {
+      "version": "2.3.5",
+      "released_at": "2025-11-16T22:49:19.336288+00:00",
+      "yanked": false,
+      "artifact_count": 74,
+      "not_yanked_artifacts": 74
+    },
+    {
+      "version": "2.4.0rc1",
+      "released_at": "2025-12-03T08:06:57.480125+00:00",
+      "yanked": false,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 72
+    },
+    {
+      "version": "2.4.0",
+      "released_at": "2025-12-20T16:15:43.434135+00:00",
+      "yanked": true,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 0
+    },
+    {
+      "version": "2.4.1",
+      "released_at": "2026-01-10T06:42:14.615963+00:00",
+      "yanked": false,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 72
+    },
+    {
+      "version": "2.4.2",
+      "released_at": "2026-01-31T23:10:25.623288+00:00",
+      "yanked": false,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 72
+    },
+    {
+      "version": "2.4.3",
+      "released_at": "2026-03-09T07:55:57.774728+00:00",
+      "yanked": false,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 72
+    },
+    {
+      "version": "2.4.4",
+      "released_at": "2026-03-29T13:18:15.438035+00:00",
+      "yanked": false,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 72
+    },
+    {
+      "version": "2.4.5",
+      "released_at": "2026-05-15T20:22:23.036152+00:00",
+      "yanked": false,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 72
+    },
+    {
+      "version": "2.4.6",
+      "released_at": "2026-05-18T23:33:13.503322+00:00",
+      "yanked": false,
+      "artifact_count": 72,
+      "not_yanked_artifacts": 72
+    },
+    {
+      "version": "2.5.0rc1",
+      "released_at": "2026-06-02T12:56:22.836953+00:00",
+      "yanked": false,
+      "artifact_count": 44,
+      "not_yanked_artifacts": 44
+    },
+    {
+      "version": "2.5.0",
+      "released_at": "2026-06-21T20:56:16.657410+00:00",
+      "yanked": false,
+      "artifact_count": 44,
+      "not_yanked_artifacts": 44
+    },
+    {
+      "version": "2.5.1",
+      "released_at": "2026-07-04T17:06:12.423099+00:00",
+      "yanked": false,
+      "artifact_count": 44,
+      "not_yanked_artifacts": 44
+    },
+    {
+      "version": "2.5.2",
+      "released_at": "2026-08-09T13:44:51.702331+00:00",
+      "yanked": false,
+      "artifact_count": 66,
+      "not_yanked_artifacts": 66
+    },
+    {
+      "version": "2.5.3",
+      "released_at": "2026-09-06T16:24:29.244371+00:00",
+      "yanked": false,
+      "artifact_count": 66,
+      "not_yanked_artifacts": 66
+    },
+    {
+      "version": "2.5.4",
+      "released_at": "2026-10-10T20:02:40.843976+00:00",
+      "yanked": false,
+      "artifact_count": 66,
+      "not_yanked_artifacts": 66
+    }
+  ]
+}
