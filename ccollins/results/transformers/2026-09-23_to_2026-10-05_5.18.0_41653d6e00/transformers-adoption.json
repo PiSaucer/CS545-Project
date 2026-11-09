@@ -1,0 +1,57 @@
+{
+  "package": "transformers",
+  "installer": "all",
+  "date_range_utc": {
+    "start": "2026-09-23",
+    "end": "2026-10-05"
+  },
+  "scope": "Distribution-file requests ending in .whl, .tar.gz, or .zip",
+  "definition": "New = target version; older = versions with earlier PyPI first-file upload; other = remaining versions; denominator = all observed package downloads.",
+  "threshold_basis": "First complete UTC day after release (day 1 onward) with at least min_daily_downloads whose target-version share reaches the stated percentage.",
+  "threshold_min_daily_downloads": 100,
+  "release_window_days": 30,
+  "observed_downloads": 45723680,
+  "release_count": 1,
+  "release_results": [
+    {
+      "release_version": "5.18.0",
+      "release_timestamp_utc": "2026-09-30T16:45:57.510870+00:00",
+      "release_date": "2026-09-30",
+      "previous_stable_version": "5.17.0",
+      "next_stable_version": "5.19.0",
+      "next_stable_release_date": "2026-10-06",
+      "all_artifacts_yanked_at_retrieval": false,
+      "baseline_days_in_query": 7,
+      "baseline_total_downloads": 24009655,
+      "baseline_previous_stable_share_pct": 18.442,
+      "baseline_older_versions_share_pct": 100.0,
+      "censor_reason": "next-stable-release",
+      "full_days_observed": 5,
+      "qualifying_days": 5,
+      "no_download_days": 0,
+      "days_to_25_pct": null,
+      "days_to_50_pct": null,
+      "days_to_75_pct": null,
+      "new_share_day1_pct": 13.317,
+      "new_share_day7_pct": null,
+      "new_share_day14_pct": null,
+      "new_share_day30_pct": null,
+      "older_share_day1_pct": 86.683,
+      "older_share_day7_pct": null,
+      "older_share_day14_pct": null,
+      "older_share_day30_pct": null,
+      "older_share_first_7_observed_days_pct": 83.988,
+      "last_day_older_downloads_observed": 5
+    }
+  ],
+  "metadata_source": "https://pypi.org/simple/transformers/",
+  "metadata_retrieved_at": "2026-11-09T19:13:52.707578+00:00",
+  "analysis_utc": "2026-11-09T19:13:59.711737+00:00",
+  "download_source": "bigquery-public-data.pypi.file_downloads",
+  "query_parameters": {
+    "start_date": "2026-09-23",
+    "end_date": "2026-10-05",
+    "package": "transformers",
+    "installer": "all"
+  }
+}

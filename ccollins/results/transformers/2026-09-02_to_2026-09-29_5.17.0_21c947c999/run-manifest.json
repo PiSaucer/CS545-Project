@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "skip_reason": null,
+  "package": "transformers",
+  "release": "5.17.0",
+  "installer": "all",
+  "start_date_utc": "2026-09-02",
+  "end_date_utc": "2026-09-29",
+  "window_days": 30,
+  "pre_days": 7,
+  "threshold_min_daily_downloads": 100,
+  "bigquery_source": "bigquery-public-data.pypi.file_downloads",
+  "source_csv": null,
+  "dry_run_estimated_gib": 4.691,
+  "actual_processed_gib": 4.691,
+  "max_gib": 10.0,
+  "artifact_filename_filter": false,
+  "installer_filter": false
+}
