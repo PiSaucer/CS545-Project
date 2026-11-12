@@ -92,9 +92,10 @@ def merge_data(runs):
             baseline_starts[release] = min(start, baseline_starts.get(release, start))
     return packages.pop(), {k: v[0] for k, v in version_values.items()}, {k: v[0] for k, v in adoption_values.items()}, baseline_starts
 
-def save_figure(fig, output_base, plt):
+def save_figure(fig, output_base, plt, tight=True):
     output_base.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output_base.with_suffix(".png"), dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(output_base.with_suffix(".png"), dpi=300,
+                bbox_inches="tight" if tight else None, facecolor="white")
     try:
         fig.savefig(output_base.with_suffix(".pgf"), bbox_inches="tight", facecolor="white")
     except Exception as exc:
@@ -130,7 +131,7 @@ def plot_adoption(package, rows, version_values, baseline_starts, outdir):
     # Include observed pre-release days from the full version download table.
     # Before publication, target-version share is zero and downloads belong to
     # previously released versions.
-    from datetime import date
+    from datetime import date, timedelta
     for release, release_date in release_dates.items():
         release_day = date.fromisoformat(release_date)
         for day, counts in counts_by_day.items():
@@ -173,7 +174,7 @@ def plot_version_shares(package, version_values, adoption_rows, top, outdir):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from datetime import date
+    from datetime import date, timedelta
 
     daily = defaultdict(lambda: defaultdict(int))
     for (day, version), downloads in version_values.items():
@@ -184,29 +185,43 @@ def plot_version_shares(package, version_values, adoption_rows, top, outdir):
             total_by_minor[minor] += count
     ranked = sorted(total_by_minor, key=lambda v: (-total_by_minor[v], v))
     selected = ranked[:top]
-    dates = sorted(daily)
-    if not dates:
+    observed_dates = sorted(daily)
+    if not observed_dates:
         raise SystemExit("No version download observations found")
-    # Anchor the timeline on the earliest tracked release so pre-release
-    # download history appears as negative days on this chart as well.
-    release_dates = [date.fromisoformat(row["release_date"]) for row in adoption_rows.values()]
-    anchor = min(release_dates) if release_dates else date.fromisoformat(dates[0])
-    x = [(date.fromisoformat(day) - anchor).days for day in dates]
+    # Anchor the timeline on the first observed download date so the chart
+    # starts at day zero and never shows negative days.
+    anchor = date.fromisoformat(observed_dates[0])
+    last_date = date.fromisoformat(observed_dates[-1])
+    dates = [(anchor + timedelta(days=offset)).isoformat()
+             for offset in range((last_date - anchor).days + 1)]
+    x = list(range(len(dates)))
     totals = [sum(daily[day].values()) for day in dates]
-    series = []
     labels = []
-    for minor in selected:
-        series.append([100 * daily[day].get(minor, 0) / totals[i] if totals[i] else 0 for i, day in enumerate(dates)])
-        labels.append(minor)
-    series.append([100 * sum(count for minor, count in daily[day].items() if minor not in selected) / totals[i] if totals[i] else 0 for i, day in enumerate(dates)])
+    labels.extend(selected)
     labels.append("Other versions")
+    series_by_day = []
+    previous_shares = None
+    for i, day in enumerate(dates):
+        if totals[i]:
+            shares = [100 * daily[day].get(minor, 0) / totals[i] for minor in selected]
+            shares.append(100 * sum(count for minor, count in daily[day].items()
+                                    if minor not in selected) / totals[i])
+            previous_shares = shares
+        else:
+            # Keep the last known mix across days with no observations so
+            # missing dates do not collapse the stacked areas to zero.
+            shares = previous_shares or [0.0] * len(labels)
+        series_by_day.append(shares)
+    series = [list(values) for values in zip(*series_by_day)]
     fig, ax = plt.subplots(figsize=(11, 6))
     palette = ["#2878b5", "#f28e2b", "#59a14f", "#e15759", "#b07aa1", "#76b7b2", "#edc949", "#9c755f", "#bab0ab"]
-    ax.stackplot(x, *series, labels=labels, colors=palette[:len(labels)], edgecolor="white", linewidth=.45)
+    # White outlines can leave visible seams through a band at high DPI.
+    ax.stackplot(x, *series, labels=labels, colors=palette[:len(labels)], linewidth=0)
     ax.set(title=f"{package}: download share by minor version", xlabel=f"UTC days relative to first tracked release (day 0 = {anchor.isoformat()})", ylabel="Share of observed downloads (%)", ylim=(0, 100))
-    tick_start = math.floor(min(x) / 10) * 10
+    tick_start = 0
     tick_end = math.ceil(max(x) / 10) * 10
-    ax.set_xlim(tick_start, tick_end)
+    ax.set_xlim(tick_start, max(x))
+    ax.margins(x=0)
     ax.set_xticks(list(range(tick_start, tick_end + 1, 10)))
     # Label each stacked band's first and last observed share at the plot edges.
     first_cumulative = last_cumulative = 0
@@ -223,9 +238,9 @@ def plot_version_shares(package, version_values, adoption_rows, top, outdir):
     ax.grid(axis="y", alpha=.25)
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .015),
                ncol=5, fontsize=8, frameon=True)
-    fig.tight_layout(rect=(0, .14, 1, 1))
+    fig.subplots_adjust(left=.055, right=.995, bottom=.17, top=.94)
     print(f"Saving stacked share chart for {len(selected)} leading minor versions plus Other; labels show first/last day percentages.")
-    save_figure(fig, outdir / f"{package}-minor-version-shares", plt)
+    save_figure(fig, outdir / f"{package}-minor-version-shares", plt, tight=False)
 
 def main():
     args = arguments()
