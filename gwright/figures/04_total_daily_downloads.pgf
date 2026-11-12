@@ -1,0 +1,24 @@
+% Generated from validated PyPI daily version aggregate.
+% Required: \usepackage{pgfplots} and \pgfplotsset{compat=1.18}
+\definecolor{cryptcolor0}{RGB}{31,119,180}
+\begin{tikzpicture}
+\begin{axis}[
+width=15cm,height=8cm,
+    xmin=0,xmax=35,ymin=0,ymax=64.31311,
+    xlabel={Date (UTC), 2026},ylabel={Observed downloads (millions)},
+    title={Total Daily Cryptography Downloads},
+    xtick={0,5,10,15,20,25,30,35},
+xticklabels={{Sep 23},{Sep 28},{Oct 3},{Oct 8},{Oct 13},{Oct 18},{Oct 23},{Oct 28}},
+xticklabel style={rotate=40,anchor=east,font=\scriptsize},
+    ymajorgrids=true,grid style={gray!18},
+    label style={font=\small}, tick label style={font=\footnotesize},
+    title style={font=\small\bfseries},
+    legend style={font=\scriptsize,at={(0.5,-0.32)},anchor=north,legend columns=3},
+    legend cell align=left,
+]
+\addplot+[color=cryptcolor0,thick,solid,mark=none] coordinates {(0,40.130768) (1,40.038524) (2,37.512176) (3,25.810851) (4,26.366365) (5,40.198749) (6,43.979902) (7,45.240650) (8,46.267140) (9,42.181182) (10,29.053944) (11,28.649369) (12,42.207017) (13,46.458994) (14,45.227389) (15,46.187774) (16,44.677841) (17,30.368465) (18,30.040469) (19,41.914206) (20,45.890257) (21,47.342581) (22,47.978701) (23,44.734815) (24,31.331047) (25,30.074642) (26,45.240582) (27,48.186137) (28,49.763145) (29,50.351120) (30,47.143258) (31,31.840114) (32,32.046542) (33,47.673496) (34,51.059542) (35,54.502637)};
+\addlegendentry{Daily downloads}
+\addplot[black,dotted,forget plot] coordinates {(7,0) (7,64.31311)};
+\node[anchor=north west,align=left,font=\scriptsize,fill=white,inner sep=2pt] at (axis cs:7.3,62.38372) {50.0.2 released\\Sep 30};
+\end{axis}
+\end{tikzpicture}
