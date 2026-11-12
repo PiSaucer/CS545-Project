@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pagestyle{empty}
+\begin{document}
+\section*{COSC 445: PGFPlots export check}
+The following plots are rendered directly from the PGF source files.\par\bigskip
+\noindent\resizebox{\textwidth}{!}{\input{figures/01_top_versions_share_lines.pgf}}\par
+\clearpage
+\noindent\resizebox{\textwidth}{!}{\input{figures/02_100pct_version_stacked_area.pgf}}\par
+\clearpage
+\noindent\resizebox{\textwidth}{!}{\input{figures/03_release_transition_shares.pgf}}\par
+\clearpage
+\noindent\resizebox{\textwidth}{!}{\input{figures/04_total_daily_downloads.pgf}}\par
+\clearpage
+\noindent\resizebox{\textwidth}{!}{\input{figures/05_daily_downloads_7day_average.pgf}}\par
+\clearpage
+\noindent\resizebox{\textwidth}{!}{\input{figures/06_top_10_versions_overall.pgf}}\par
+\clearpage
+\noindent\resizebox{\textwidth}{!}{\input{figures/07_version_share_heatmap.pgf}}\par
+\clearpage
+\noindent\resizebox{\textwidth}{!}{\input{figures/08_version_downloads_absolute_area.pgf}}\par
+\clearpage
+\end{document}

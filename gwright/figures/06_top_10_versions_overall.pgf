@@ -1,0 +1,14 @@
+% Generated from validated PyPI daily version aggregate.
+% Required: \usepackage{pgfplots} and \pgfplotsset{compat=1.18}
+\definecolor{cryptcolor0}{RGB}{37,99,235}
+\begin{tikzpicture}
+\begin{axis}[width=15cm,height=9cm,xbar,bar width=5pt,
+xmin=0,xmax=42.720,ymin=-0.7,ymax=9.7,
+title={Most-Downloaded Cryptography Versions},
+xlabel={Share of all observed downloads (\%)},
+ytick={0,1,2,3,4,5,6,7,8,9},
+yticklabels={{46.0.3},{48.0.0},{47.0.0},{48.0.1},{46.0.5},{49.0.0},{46.0.7},{50.0.0},{50.0.1},{50.0.2}},
+yticklabel style={font=\small},xmajorgrids=true,grid style={gray!20}]
+\addplot+[draw=cryptcolor0,fill=cryptcolor0] coordinates {(37.805082,9) (19.407814,8) (8.330734,7) (3.607085,6) (3.388880,5) (2.681921,4) (2.609577,3) (2.456783,2) (2.358068,1) (2.054074,0)};
+\end{axis}
+\end{tikzpicture}

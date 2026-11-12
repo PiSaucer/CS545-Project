@@ -1,0 +1,18 @@
+{
+  "package": "cryptography",
+  "source": "bigquery-public-data.pypi.file_downloads",
+  "start_date_utc": "2026-10-13",
+  "end_date_utc": "2026-10-16",
+  "extracted_at_utc": "2026-11-10T19:52:46.146081+00:00",
+  "query_job_id": "be15a79c-684c-4630-a022-b020744d22ca",
+  "estimated_bytes": 8299133186,
+  "processed_bytes": 8299133186,
+  "row_count": 640,
+  "observed_downloads": 185946354,
+  "version_field": "file.version",
+  "query_filters": [
+    "project",
+    "file.project",
+    "timestamp"
+  ]
+}
