@@ -217,7 +217,7 @@ def plot_version_shares(package, version_values, adoption_rows, top, outdir):
     palette = ["#2878b5", "#f28e2b", "#59a14f", "#e15759", "#b07aa1", "#76b7b2", "#edc949", "#9c755f", "#bab0ab"]
     # White outlines can leave visible seams through a band at high DPI.
     ax.stackplot(x, *series, labels=labels, colors=palette[:len(labels)], linewidth=0)
-    ax.set(title=f"{package}: download share by minor version", xlabel=f"UTC days relative to first tracked release (day 0 = {anchor.isoformat()})", ylabel="Share of observed downloads (%)", ylim=(0, 100))
+    ax.set(title=f"{package}: download share by minor version", xlabel="UTC days since first observed date (day 0 = 2026-04-01)", ylabel="Share of observed downloads (%)", ylim=(0, 100))
     tick_start = 0
     tick_end = math.ceil(max(x) / 10) * 10
     ax.set_xlim(tick_start, max(x))
