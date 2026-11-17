@@ -1,0 +1,127 @@
+% Cryptography Adoption -- Greyson Wright
+%
+% OVERLEAF INTEGRATION
+% In the main report preamble:
+%   \usepackage{placeins}
+%
+% After NumPy, before Section 7:
+%   \clearpage
+%   \input{cryptography_section}
+%   \FloatBarrier
+%
+% The main report must also load float, needspace, and graphicx.
+% Place the two Cryptography PDF figures in figures/.
+% Replace Greyson Wright's Team Contributions TODO.
+%
+% All commands above are comments, not executed here.
+
+% Insert immediately after the existing NumPy subsection in Section 6.
+% Requires graphicx (already used for NumPy figures) and PDF files in figures/.
+\subsection{Cryptography Adoption}
+\label{sec:cryptography-adoption}
+
+We analyzed eight stable \texttt{cryptography} releases, from version 46.0.7 on
+April 8 through version 50.0.2 on September 30, using observed PyPI downloads
+from April 1 through October 31, 2026. The validated dataset covers
+214 consecutive UTC days and contains \textbf{6,510,992,991} recorded
+download events aggregated into \textbf{33,604} date--version records.
+The dataset includes 161 version identifiers, although only eight stable releases
+were newly published during the observation window. Each release's upload date
+was established from PyPI distribution metadata.
+
+Figure~\ref{fig:cryptography-adoption} compares these releases using aligned
+calendar days around their release dates. Solid lines indicate the percentage
+of the package's daily download events attributed to the target version;
+dashed lines show the combined share attributed to lower-numbered, earlier
+versions. The percentages are calculated relative to all observed
+\texttt{cryptography} download events, including any other versions. The
+release date (day~0) may be a partial UTC day, so the threshold measurements
+below begin with the first complete day (day~1).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/cryptography_release_aligned_adoption.pdf}
+    \caption{Daily download adoption of eight \texttt{cryptography} releases.
+    Solid lines show the target version and dashed lines show earlier versions;
+    the 50\% line is a reference threshold.}
+    \label{fig:cryptography-adoption}
+\end{figure}
+
+\Needspace{8\baselineskip}
+The earlier releases generally gained majority download share quickly. Versions
+46.0.7, 47.0.0, 48.0.0, 48.0.1, and 49.0.0 each exceeded 50\% on their first
+complete UTC day after release. In contrast, versions 50.0.0, 50.0.1, and
+50.0.2 first reached the 50\% threshold on days 8, 12, and 24, respectively.
+This is a descriptive difference across the observed release windows, not
+evidence that a particular release caused slower uptake. Versions that briefly
+crossed 50\% did not necessarily maintain a majority afterward.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lrrrrr}
+        \hline
+        Version & Day 1 & Day 7 & Days to 25\% & Days to 50\% & Newest days \\
+        \hline
+46.0.7 & 55.62\% & 58.31\% & 1 & 1 & 16 \\
+47.0.0 & 59.88\% & 54.53\% & 1 & 1 & 10 \\
+48.0.0 & 50.56\% & 52.61\% & 1 & 1 & 36 \\
+48.0.1 & 51.04\% & 3.66\% & 1 & 1 & 3 \\
+49.0.0 & 52.36\% & 50.99\% & 1 & 1 & 49 \\
+50.0.0 & 45.20\% & 48.87\% & 1 & 8 & 25 \\
+50.0.1 & 47.97\% & 45.79\% & 1 & 12 & 36 \\
+50.0.2 & 43.85\% & 43.49\% & 1 & 24 & 32 \\
+        \hline
+    \end{tabular}
+    \vspace{0.25em}
+
+    \begin{minipage}{0.96\linewidth}
+    \footnotesize
+    \emph{Note:} A dash indicates that a threshold was not reached while the
+    version remained newest. All eight releases reached 25\% by day 1.
+    Threshold timing starts on the first complete UTC day (day 1);
+    ``Newest days'' includes release day. Day 7 for version 48.0.1
+    falls after its successor was published.
+    \end{minipage}
+    \caption{\texttt{cryptography} release adoption measurements. Percentages
+    represent shares of observed daily download events.}
+    \label{tab:cryptography-adoption}
+\end{table}
+
+\Needspace{8\baselineskip}
+Release frequency also shaped the observed curves. Version 47.0.0 remained
+the newest stable release for only ten calendar days, and version 48.0.1 was
+superseded by 49.0.0 after just three days. The latter's share was 51.04\% on
+day 1 but 3.66\% on day 7, when it was no longer the newest release. We
+therefore treat the post-supersession drop as a separate phenomenon rather than
+as evidence of unsuccessful initial adoption. None of the eight releases
+reached 75\% of observed daily downloads while it remained newest.
+
+Figure~\ref{fig:cryptography-series} groups versions into release series
+(43.x through 50.x, with the remaining versions grouped under ``Other
+versions'') and shows the percentage of downloads for each series throughout the
+214-day observation period. The 50.x series emerged near the end of July and
+accounted for approximately 69.6\% of recorded downloads on
+October 31. Nevertheless, approximately 30.4\% of download events
+on that day were associated with earlier series. This illustrates that
+successive release families can gain share while older versions continue to
+receive substantial download activity.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/cryptography_download_share_by_release_series.pdf}
+    \caption{Distribution of \texttt{cryptography} downloads by release
+    series from April 1 through October 31, 2026.}
+    \label{fig:cryptography-series}
+\end{figure}
+
+These results describe observed package-file downloads, not unique developers,
+installations, or confirmed upgrades. Automated systems, caches, pinned
+dependencies, and compatibility constraints can affect download patterns, but
+these records alone cannot establish their causes. Comparisons over the entire
+period also require caution because PyPI's logging behavior changed during the
+study: historical queries filtered for distribution-file artifacts, while the
+previously collected September 23--October 28 observations came from the
+newer logging regime. The methods are intended to make observations comparable,
+but the logging transition remains a limitation when interpreting changes
+between earlier releases and the 50.x series.

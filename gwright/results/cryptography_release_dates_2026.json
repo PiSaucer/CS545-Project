@@ -1,0 +1,38 @@
+{
+  "source": "https://pypi.org/pypi/cryptography/json",
+  "retrieved_at_utc": "2026-11-12T17:00:43.700671+00:00",
+  "releases": [
+    {
+      "version": "46.0.7",
+      "first_artifact_upload_utc": "2026-04-08T01:56:17.157787Z"
+    },
+    {
+      "version": "47.0.0",
+      "first_artifact_upload_utc": "2026-04-24T19:53:03.864112Z"
+    },
+    {
+      "version": "48.0.0",
+      "first_artifact_upload_utc": "2026-05-04T22:57:36.803255Z"
+    },
+    {
+      "version": "48.0.1",
+      "first_artifact_upload_utc": "2026-06-09T22:30:53.162113Z"
+    },
+    {
+      "version": "49.0.0",
+      "first_artifact_upload_utc": "2026-06-12T20:01:21.305600Z"
+    },
+    {
+      "version": "50.0.0",
+      "first_artifact_upload_utc": "2026-07-31T14:23:33.331759Z"
+    },
+    {
+      "version": "50.0.1",
+      "first_artifact_upload_utc": "2026-08-25T19:44:03.155112Z"
+    },
+    {
+      "version": "50.0.2",
+      "first_artifact_upload_utc": "2026-09-30T14:43:44.339921Z"
+    }
+  ]
+}
