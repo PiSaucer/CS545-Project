@@ -14,7 +14,25 @@ The saved analyses cover NumPy 2.4.5 through 2.5.4, with release-centered observ
 
 ### Release adoption summary
 
-TODO
+The analysis covers seven stable NumPy releases from May through October 2026. Adoption was measured using each release's percentage of observed daily PyPI downloads, beginning with the first complete UTC day after publication.
+
+| Version |  Day 1 |  Day 7 | Days to 25% | Days Observed |
+| ------- | -----: | -----: | ----------: | ------------: |
+| 2.4.5   | 34.81% |    N/A |           1 |             2 |
+| 2.4.6   | 33.16% | 34.62% |           1 |            30 |
+| 2.5.0   | 21.64% | 25.72% |           7 |            12 |
+| 2.5.1   | 24.63% | 23.07% |          NR |            28 |
+| 2.5.2   | 20.14% | 20.96% |          NR |            27 |
+| 2.5.3   | 22.95% | 24.69% |          13 |            30 |
+| 2.5.4   | 24.39% | 21.17% |          13 |            25 |
+
+**Notes:** N/A indicates that the observation day was unavailable, while NR indicates that the adoption threshold was not reached within the observation window. Observation periods were limited to a maximum of 30 complete days or ended earlier when a newer stable release became available or data collection ended.
+
+Of the seven releases, five reached 25% of observed daily downloads, but none reached 50% or 75% within their observation windows. Older versions continued to account for the majority of downloads following each release.
+
+Across the combined dataset, 218 consecutive UTC days (April 1–November 4, 2026) contained 31,227 unique date-version observations, representing approximately **5.20 billion recorded downloads**. On the final observed day, the NumPy 2.5 minor-version series accounted for 43.65% of downloads, followed by 2.4 at 19.28% and 1.26 at 13.53%.
+
+These findings indicate that new NumPy releases gain download share without immediately replacing older versions. The results describe observed PyPI download activity rather than unique users, installations, or confirmed upgrades.
 
 ## Figures
 
