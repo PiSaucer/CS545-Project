@@ -1,0 +1,135 @@
+{
+  "source": "results/cryptography_2026-04-01_to_2026-10-31_daily.csv",
+  "release_metadata": "results/cryptography_release_dates_2026.json",
+  "count_of_days": 214,
+  "download_events": 6510992991,
+  "date_version_records": 33604,
+  "release_metrics": [
+    {
+      "version": "46.0.7",
+      "release_date_utc": "2026-04-08",
+      "next_release_date_utc": "2026-04-24",
+      "days_as_newest_including_release_day": 16,
+      "day_1_pct": 55.62202489304372,
+      "day_7_pct": 58.307370687286316,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 1,
+      "days_to_75pct_while_newest": null
+    },
+    {
+      "version": "47.0.0",
+      "release_date_utc": "2026-04-24",
+      "next_release_date_utc": "2026-05-04",
+      "days_as_newest_including_release_day": 10,
+      "day_1_pct": 59.87940397701176,
+      "day_7_pct": 54.533257028934734,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 1,
+      "days_to_75pct_while_newest": null
+    },
+    {
+      "version": "48.0.0",
+      "release_date_utc": "2026-05-04",
+      "next_release_date_utc": "2026-06-09",
+      "days_as_newest_including_release_day": 36,
+      "day_1_pct": 50.56379554477736,
+      "day_7_pct": 52.60818924498934,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 1,
+      "days_to_75pct_while_newest": null
+    },
+    {
+      "version": "48.0.1",
+      "release_date_utc": "2026-06-09",
+      "next_release_date_utc": "2026-06-12",
+      "days_as_newest_including_release_day": 3,
+      "day_1_pct": 51.0394226464735,
+      "day_7_pct": 3.657653436735043,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 1,
+      "days_to_75pct_while_newest": null
+    },
+    {
+      "version": "49.0.0",
+      "release_date_utc": "2026-06-12",
+      "next_release_date_utc": "2026-07-31",
+      "days_as_newest_including_release_day": 49,
+      "day_1_pct": 52.35660627113071,
+      "day_7_pct": 50.987348612591,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 1,
+      "days_to_75pct_while_newest": null
+    },
+    {
+      "version": "50.0.0",
+      "release_date_utc": "2026-07-31",
+      "next_release_date_utc": "2026-08-25",
+      "days_as_newest_including_release_day": 25,
+      "day_1_pct": 45.20317265116549,
+      "day_7_pct": 48.87102277363803,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 8,
+      "days_to_75pct_while_newest": null
+    },
+    {
+      "version": "50.0.1",
+      "release_date_utc": "2026-08-25",
+      "next_release_date_utc": "2026-09-30",
+      "days_as_newest_including_release_day": 36,
+      "day_1_pct": 47.9694803511356,
+      "day_7_pct": 45.788101321126675,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 12,
+      "days_to_75pct_while_newest": null
+    },
+    {
+      "version": "50.0.2",
+      "release_date_utc": "2026-09-30",
+      "next_release_date_utc": "",
+      "days_as_newest_including_release_day": 32,
+      "day_1_pct": 43.8517898448013,
+      "day_7_pct": 43.493616224451955,
+      "days_to_25pct_while_newest": 1,
+      "days_to_50pct_while_newest": 24,
+      "days_to_75pct_while_newest": null
+    }
+  ],
+  "series_start_end_pct": {
+    "Other versions": [
+      9.660174115433241,
+      4.081283921488455
+    ],
+    "43.0": [
+      2.5185631846823258,
+      0.8755997475783
+    ],
+    "44.0": [
+      4.1674972272374635,
+      1.430731235890587
+    ],
+    "45.0": [
+      4.841962306728867,
+      1.621856163468279
+    ],
+    "46.0": [
+      78.8118031659181,
+      13.3265669020131
+    ],
+    "47.0": [
+      0.0,
+      2.3331211045565765
+    ],
+    "48.0": [
+      0.0,
+      3.837400338673813
+    ],
+    "49.0": [
+      0.0,
+      2.9144475714746525
+    ],
+    "50.0": [
+      0.0,
+      69.57899301485624
+    ]
+  }
+}

@@ -1,0 +1,529 @@
+% COSC 545 - Final Project Report
+
+\documentclass[11pt,letterpaper]{article}
+% --------------------------------------------------
+% Packages and document layout
+% --------------------------------------------------
+\usepackage[margin=1in,headheight=14pt,headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,setspace,enumitem,booktabs,tabularx,array,titlesec,fancyhdr,lastpage,needspace}
+
+% MISC Packages
+\usepackage{amsmath}
+\usepackage{pgf}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+
+% Comment this package when the draft is complete
+% \usepackage{draftwatermark}
+
+% --------------------------------------------------
+% Hyperlinks and references
+% --------------------------------------------------
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+% --------------------------------------------------
+% Typography and paragraph spacing
+% --------------------------------------------------
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist[itemize]{leftmargin=1.5em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\emergencystretch}{2em}
+
+% --------------------------------------------------
+% Section headings
+% --------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+% --------------------------------------------------
+% Page headers and page number
+% --------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small COSC 545 | Final Project Report}
+\fancyhead[R]{\small PyPI Adoption Research}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% --------------------------------------------------
+% PDF metadata
+% --------------------------------------------------
+\hypersetup{pdftitle={PyPI Adoption Research: Final Project Report},pdfauthor={Alan Saucer, Casey Collins, Greyson Wright, Hari Naicker}}
+% =============================================================================
+% Document
+% =============================================================================
+\begin{document}
+
+% --------------------------------------------------
+% Compact title block
+% --------------------------------------------------
+\thispagestyle{firstpage}
+\begin{center}
+{\Large\bfseries PyPI Adoption Research\par}
+\vspace{2pt}
+{Final Project Report\par}
+\vspace{5pt}
+{Alan Saucer, Casey Collins, Greyson Wright, Hari Naicker\par}
+\vspace{2pt}
+{COSC 545: Fundamentals of Digital Archeology\par}
+{December 1, 2026\par}
+\end{center}
+\vspace{2pt}
+
+% --------------------------------------------------
+% Objective and Motivation
+% --------------------------------------------------
+\section{Objective and Motivation}
+
+The objective of this project is to investigate how Python package adoption changes over time using download records from the Python Package Index (PyPI). In particular, we examine how download activity shifts between package versions following a new release. The primary research question is: \emph{How quickly do observed PyPI downloads shift from older package versions to newer versions after a release?}
+
+We compare version adoption patterns across four selected Python packages: NumPy, Transformers, Cryptography, and Pandas. We also investigate how long older versions continue to receive downloads after newer versions become available. In this project, ``adoption'' refers to the share of observed downloads attributed to a version, rather than the number of unique developers or actual installations.
+
+PyPI distributes Python packages, and its download logs provide operational traces that can help reconstruct how software distribution changes over time \cite{pypi}. New releases do not necessarily replace older versions immediately. Compatibility requirements, dependencies, and automated systems may contribute to continued downloads of older versions. Examining these patterns can help identify differences in how quickly newer versions gain download share across packages.
+
+This connects to digital archeology because the records were generated through normal system operation rather than collected specifically for research. By recovering patterns from these traces, we can study changes in package distribution while considering missing context and uncertainty in the underlying data.
+
+% --------------------------------------------------
+% Data and Data Collection
+% --------------------------------------------------
+\section{Data and Data Collection}
+
+% Data Sources
+\subsection{Data Sources and Provenance}
+
+We used PyPI's public dataset in Google BigQuery to investigate package download activity over time \cite{pypi}. The primary table used for the analysis was \texttt{bigquery-public-data.pypi.file\_downloads}, which contains observed package-file download events, including timestamps, project names, versions, and available client information. Release information was also retrieved from PyPI to identify package versions and their release dates.
+
+The records originate from PyPI's normal operations. Download logs are processed and streamed into BigQuery by the Linehaul infrastructure \cite{linehaul}. These records represent observed download events rather than unique users or installations. For our analysis, individual download events were aggregated into daily download counts by package and version.
+
+% Collection Procedure and Scope
+\subsection{Collection Procedure and Scope}
+
+We collected download data using SQL queries in Google BigQuery and processed the results using Python and Pandas. Instead of downloading the entire dataset, we selected four Python packages: NumPy, Transformers, Cryptography, and Pandas. Each package was analyzed over selected release periods to examine how download activity changed following new releases.
+
+The queries filtered records by package and date range, then aggregated download events by version and day. This reduced the amount of data returned from BigQuery while preserving the information needed to calculate version adoption. Release dates obtained from PyPI were used to establish observation windows for comparing download activity before and after releases.
+
+Date-restricted queries and BigQuery dry runs were used to estimate and control bytes scanned. Configurable scan limits helped prevent queries from exceeding the available query budget \cite{bigquery_costs}. We also retained query definitions and analysis outputs to support reproducibility.
+
+The collected results were stored in CSV files, with additional JSON files containing release information and analysis metadata. This allowed us to perform calculations and generate visualizations without repeatedly querying the original BigQuery dataset.
+
+Across the four selected packages, the collected datasets represent approximately 17.22 billion observed PyPI download events. These events were aggregated into daily download counts rather than downloaded as individual records. This allowed us to analyze a large volume of operational data while limiting local storage requirements and repeated BigQuery queries.
+
+% --------------------------------------------------
+% Approach
+% --------------------------------------------------
+\section{Approach}
+
+We began by selecting four Python packages: NumPy, Transformers, Cryptography, and Pandas. For each package, we identified relevant release periods and collected download records from Google BigQuery. We aggregated records by package version and date, then used PyPI release information to establish observation windows. This let us examine changes in download activity after new releases.
+
+Next, we calculated each version's daily share of its package's observed downloads. We compared downloads of newly released versions against older versions to determine how quickly download activity shifted after a release. Where the data supported it, we measured the number of days required for a new version to reach adoption thresholds of 25\%, 50\%, and 75\%. We also examined whether older versions continued to receive downloads after newer versions became available.
+
+We used Python and Pandas to process the collected data and plotting libraries to visualize adoption trends. The analysis included checks for missing or invalid records and considered how differences in observation windows could affect comparisons. We also accounted for limitations such as automated downloads and incomplete historical records when interpreting the results.
+
+Finally, we compared adoption patterns across the selected packages to identify similarities and differences in how quickly newer versions gained download share. The goal was to develop a reproducible analysis that explains version adoption trends rather than relying only on raw download counts.
+
+% --------------------------------------------------
+% Data Processing and Quality
+% --------------------------------------------------
+\section{Data Processing and Quality}
+
+The collected PyPI download records were processed into daily aggregates to make version adoption easier to compare. Rather than analyzing individual download events, the queries grouped records by date and package version and counted the observed downloads. This reduced the amount of data needed for analysis while preserving the information necessary to examine changes in version popularity over time.
+
+Package names and version identifiers required additional consideration. Release information was retrieved from PyPI and used to identify stable releases and their release dates. Pre-release and development versions were excluded when selecting releases for analysis, allowing the comparisons to focus on stable versions.
+
+Several checks were included to improve data quality. The analysis scripts validate input records, including download counts and date-version combinations.
+
+We also considered the limitations of the underlying download records. PyPI download activity can include automated requests and does not directly identify unique users or installations. Additionally, differences in logging behavior and incomplete observation windows can affect comparisons. To reduce these issues, the analysis uses consistent UTC dates and records the time windows associated with each release.
+
+The processed datasets were saved as CSV files, while release information and analysis summaries were retained in JSON files.
+
+% --------------------------------------------------
+% Methods and Implementation
+% --------------------------------------------------
+\section{Methods and Implementation}
+
+The project was implemented using Python, SQL, and Google BigQuery. Each team member investigated version adoption for a selected Python package: NumPy, Transformers, Cryptography, or Pandas. Although the implementations differed, the common approach was to examine how observed downloads shifted between package versions following a new release.
+
+Release information is retrieved from PyPI, and the analysis selects stable releases within a specified observation window. The scripts support both analysis of multiple releases and analysis centered on an individual release. BigQuery dry runs and configurable scan limits were used to estimate query costs before executing the full queries \cite{bigquery_costs}.
+
+For each release, downloads were grouped by day and classified according to their relationship to the selected version. The newly released version was compared against older versions, while other and unknown versions remained part of the total observed downloads. Daily adoption was calculated as the percentage of package downloads attributed to the new version:
+
+\begin{equation}
+    A_{v,d} = \frac{D_{v,d}}{D_{p,d}} \times 100
+\end{equation}
+
+where $D_{v,d}$ represents the observed downloads of version $v$ on day $d$, and $D_{p,d}$ represents the total observed downloads of package $p$ on that day. This measures the new version's share of download activity rather than the percentage of developers who adopted it.
+
+
+To compare adoption across releases, download activity was aligned relative to each release date, with the release date designated as day zero. Because a release may occur partway through a UTC day, adoption threshold measurements began on the first complete day following the release.
+
+We measured the first day on which a release reached 25\%, 50\%, and 75\% of observed daily downloads. Releases that did not reach a threshold within their available observation window were recorded as not reaching that threshold rather than assigned an estimated adoption time.
+
+Observation windows varied based on release frequency, data availability, and the package-specific implementation. Threshold measurements were restricted to the applicable release observation window. These measurements represent the first observed threshold crossing rather than sustained adoption.
+
+% --------------------------------------------------
+% Results
+% --------------------------------------------------
+\section{Results}
+
+% NumPy Adoption
+\subsection{NumPy Adoption}
+
+We analyzed the adoption of seven stable NumPy releases, from version 2.4.5 through 2.5.4, using observed PyPI download records collected between April 1 and November 4, 2026. For each release, we compared the percentage of downloads attributed to the newly released version against downloads of older versions. This allowed us to measure how quickly new releases gained download share and whether older versions continued to receive downloads.
+
+Figure~\ref{fig:numpy-adoption-all-releases} compares the adoption of individual NumPy releases over time.  The horizontal axis represents the number of days relative to each release, while the vertical axis shows the percentage of observed downloads. Solid lines represent downloads of the newly released version, and dashed lines represent downloads attributed to earlier versions. The release day is marked as day zero, with the following day representing the first complete day after release.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\linewidth}{!}{%
+        \input{figures/numpy-adoption-all-releases.pgf}%
+    }
+    \caption{Daily download adoption of seven NumPy releases.}
+    \label{fig:numpy-adoption-all-releases}
+\end{figure}
+
+The results show that new NumPy releases generally gained download share shortly after publication, but did not replace older versions as the primary source of downloads. For example, version 2.4.6 accounted for 33.16\% of downloads on its first complete day and 34.25\% on day 30. Version 2.5.3 started at 22.95\% and increased to 29.07\% by day 30. This indicates that newer releases gained download activity while older versions continued to account for most observed downloads.
+
+To compare adoption rates, we measured the number of full days each release took to reach 25\%, 50\%, and 75\% of daily downloads. Table~\ref{tab:numpy-adoption} summarizes the observed adoption rates and the first day each version reached the 25\% threshold.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Version} & \textbf{Day 1} & \textbf{Day 7} & \textbf{Days to 25\%} & \textbf{Days observed} \\
+\midrule
+2.4.5 & 34.81\% & N/A & 1 & 2 \\
+2.4.6 & 33.16\% & 34.62\% & 1 & 30 \\
+2.5.0 & 21.64\% & 25.72\% & 7 & 12 \\
+2.5.1 & 24.63\% & 23.07\% & NR & 28 \\
+2.5.2 & 20.14\% & 20.96\% & NR & 27 \\
+2.5.3 & 22.95\% & 24.69\% & 13 & 30 \\
+2.5.4 & 24.39\% & 21.17\% & 13 & 25 \\
+\bottomrule
+\end{tabular}
+
+    \vspace{2pt}
+    \footnotesize
+    \textit{Note:} N/A means the day was not observed; NR means
+    the threshold was not reached within the available observation
+    period. Days observed counts complete post-release days
+    with qualifying download data before the next stable release or
+    the end of available data.
+    \caption{NumPy release adoption measurements.
+    Percentages represent observed daily download share.}
+    \label{tab:numpy-adoption}
+\end{table}
+
+Versions 2.4.5 and 2.4.6 reached the 25\% threshold on their first complete day, while version 2.5.0 required seven days. Versions 2.5.3 and 2.5.4 each required 13 days. Versions 2.5.1 and 2.5.2 did not reach the 25\% threshold during their respective observation windows. None of the seven releases reached the 50\% or 75\% thresholds within the available observations.
+
+Figure~\ref{fig:numpy-minor-version-shares} provides a broader view of download activity by grouping individual NumPy releases into minor-version series. Unlike the previous figure, which compares adoption relative to individual release dates, this graph shows the distribution of downloads across minor versions throughout the collected observation period. Each stacked area represents the percentage of total daily downloads attributed to a minor-version series, with the remaining versions grouped under ``Other versions.''
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\linewidth}{!}{%
+        \input{figures/numpy-minor-version-shares.pgf}%
+    }
+    \caption{Distribution of NumPy downloads across minor versions.}
+    \label{fig:numpy-minor-version-shares}
+\end{figure}
+
+
+The combined NumPy dataset covers 218 consecutive UTC days and contains 31,227 unique date-version observations, representing approximately 5.20 billion recorded download events. On November 4, 2026, the 2.5 minor-version series accounted for 43.65\% of observed downloads, followed by 2.4 at 19.28\% and 1.26 at 13.53\%. These measurements show that newer minor-version series gained substantial download share while older series remained in circulation.
+
+The distribution illustrates how downloads remained spread across multiple NumPy version series rather than shifting entirely to the newest available release. Although newer versions entered the distribution over time, older versions continued to account for a substantial portion of download activity. This is consistent with the individual release analysis, where older versions typically represented approximately 65\% to 80\% of downloads during the first seven complete days following a release.
+
+Overall, the NumPy results suggest that releasing a new version does not immediately cause most observed downloads to shift away from existing versions. Instead, new releases gain download share while older releases continue to receive significant activity. Compatibility requirements, pinned dependencies, and automated installation environments may influence this pattern. However, the download records alone cannot determine which of these factors caused the observed behavior. The findings demonstrate that NumPy version adoption, as measured through PyPI download activity, is gradual and distributed across multiple releases.
+
+
+% --------------------------------------------------
+% Cryptography Adoption — Greyson Wright
+% --------------------------------------------------
+% \clearpage
+\input{cryptography_section}
+
+% Keep all Cryptography figures inside Section 6.2
+\FloatBarrier
+
+% Transformers Adoption
+\subsection{Transformers Adoption}
+
+We looked at 36 stable Transformers releases, from 5.5.1 through 5.22.1, using 620.7 million PyPI downloads recorded between April 1 and October 31, 2026. Transformers releases about once every six days, and several versions shipped on the same day. Because we stop tracking a release the day before the next one, 26 of the 36 were tracked for fewer than seven full days.
+
+Figure~\ref{fig:transformers-share-stacked} splits each day's downloads by version group across the whole period. A 5.x version gets its own band if it held at least 5\% of downloads for seven or more days. Version 4.57, the last before 5.0, also gets its own band. Other versions are grouped by tens (``4.4x'' is 4.40 through 4.49), with everything from 4.39 down in one band. A group that lost members to their own bands is named by what remains, such as ``4.50 to 4.56.'' Values are seven-day averages. A band under 3\% on a given day is not drawn and its share is counted under ``Other,'' so each day still adds to 100\%. Dotted lines mark the nine releases tracked for seven or more full days.
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\linewidth}{!}{%
+        \input{figures/transformers-apr-oct-share-stacked.pgf}%
+    }
+    \caption{Transformers downloads by version group, April 1 to October 31, 2026.}
+    \label{fig:transformers-share-stacked}
+\end{figure}
+
+Each new 5.x release enters at the bottom of the chart and displaces only the release just before it. Within any one release window the bands above it hold their width. Across the full period they do shift: 4.57 started near 25\% in April and settled between 14\% and 17\% from June on, and the 4.x bands together fell from about 76\% of downloads in early April to about 46\% at the end of October. That movement is gradual and does not line up with any single release. One 5.x version behaves differently. Version 5.5 fades out after 5.6 ships in late April, then grows back to about 12\% by October and never declines, which fits a widely installed product locked to that version.
+
+Table~\ref{tab:transformers-adoption} gives the first-day and seventh-day shares for the nine releases tracked at least seven full days, and the number of full days each took to reach 25\%.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Version} & \textbf{Full days} & \textbf{Day 1} & \textbf{Day 7} & \textbf{Days to 25\%} \\
+\midrule
+5.5.4  &  8 & 19.82\% & 24.01\% & 5 \\
+5.8.0  &  7 & 21.70\% & 19.36\% & -- \\
+5.9.0  & 13 & 18.93\% & 18.21\% & -- \\
+5.13.0 &  7 & 22.92\% & 19.34\% & 2 \\
+5.14.1 & 24 & 21.55\% & 18.44\% & -- \\
+5.15.0 &  8 & 15.69\% & 15.82\% & -- \\
+5.16.1 & 13 & 17.30\% & 17.17\% & -- \\
+5.17.0 & 20 & 15.68\% & 16.78\% & -- \\
+5.19.0 &  8 & 15.88\% & 16.58\% & -- \\
+\bottomrule
+\end{tabular}
+
+    \vspace{2pt}
+    \footnotesize
+    \textit{Note:} A dash means the release never reached 25\%
+    while tracked. Version 5.10.4, a fix to an older series
+    released after 5.12.1, was tracked 17 days but never passed
+    0.1\% of downloads and is left out.
+    \caption{Transformers releases tracked at least seven full
+    days. Percentages are the share of that day's downloads.}
+    \label{tab:transformers-adoption}
+\end{table}
+
+New releases take their share within one day and then stop. Across the 23 releases with at least one full day of data, the first-day share ran from 11.58\% (5.22.1) to 30.97\% (5.6.2), and where a seventh-day value exists it is within 4.2 points of the first. Six releases reached 25\%, all between April and July. None reached 50\%.
+
+Overall, each Transformers release captures a fixed slice of downloads, between roughly 12\% and 31\%, on its first full day and does not grow past it before the next release arrives. The size of that slice depends on how many downloads are already locked to older versions. Because most releases are replaced within a week, the 30-day measures used for the other packages are rarely available for Transformers; day-1 and day-7 shares are the comparable numbers. Version requirements, locked dependencies, and automated install systems may all contribute, but the download records alone cannot say which. The move from 4.x to 5.x is happening over months, not in response to any release.
+
+\subsection{Pandas Adoption}
+
+We analyzed four stable \texttt{pandas} releases, from version 3.0.3 on May 11
+through version 3.1.0 on October 22, using observed PyPI downloads from
+April 1 through October 31, 2026. The dataset covers 214 consecutive UTC days
+and contains 4,889,090,469 recorded download events aggregated into
+25,684 date/version records across 143 version identifiers. A fifth
+release, 3.0.4 (June 28), was later yanked from PyPI; it is excluded as a
+tracked release but its downloads are counted among earlier versions. Each
+release's upload date was established from PyPI distribution metadata.
+
+Figure~\ref{fig:pandas-adoption} compares these releases using aligned
+calendar days around their release dates. Solid lines indicate the percentage
+of the package's daily download events attributed to the target version;
+dashed lines show the combined share attributed to all versions published
+before it. Each curve ends the day before the next stable release (or at the
+end of the observation window), so that a successor curve doesn't distort it. As
+with the other packages, day~0 may be a partial UTC day, so threshold
+measurements begin with day~1.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/pandas_adoption_all_releases.pgf}}
+    \caption{Daily download adoption of four \texttt{pandas} releases.
+    Solid lines show the target version and dashed lines show earlier versions;
+    the 50\% line is a reference threshold.}
+    \label{fig:pandas-adoption}
+\end{figure}
+
+\Needspace{8\baselineskip}
+Pandas shows a markedly different pattern from \texttt{cryptography}. Every
+tracked release captured roughly a quarter of daily downloads on its first
+complete day (24.21\%--30.51\%), and then its share stayed nearly flat.
+No release reached 50\% while it remained newest, and the highest daily
+share any release achieved was 34.78\% (version 3.0.5). Earlier versions
+retained roughly 65--78\% of download events throughout each release window.
+This plateau shape suggests that a fixed fraction of downloads
+resolves to the latest release immediately, while the majority is tied to
+specific earlier versions; the download records alone cannot confirm why.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lrrrrr}
+        \hline
+        Version & Day 1 & Day 7 & Days to 25\% & Days to 50\% & Newest days \\
+        \hline
+3.0.3 & 27.71\% & 28.28\% & 1 & -- & 48 \\
+3.0.4$^\dagger$ & 22.74\% & 0.15\% & -- & -- & 24 \\
+3.0.5 & 30.51\% & 31.10\% & 1 & -- & 57 \\
+3.0.6 & 27.20\% & 25.41\% & 1 & -- & 35 \\
+3.1.0 & 24.21\% & 22.57\% & 2 & -- & 10$^\ddagger$ \\
+        \hline
+    \end{tabular}
+    \vspace{0.25em}
+
+    \begin{minipage}{0.96\linewidth}
+    \footnotesize
+    \emph{Note:} A dash indicates that a threshold was not reached while the
+    version remained newest. Threshold timing starts on the first complete UTC
+    day (day 1); ``Newest days'' includes release day.
+    $^\dagger$Yanked from PyPI; shown for reference only and not plotted.
+    $^\ddagger$Truncated by the end of the observation window; 3.1.1 was
+    released on November 4.
+    \end{minipage}
+    \caption{\texttt{pandas} release adoption measurements. Percentages
+    represent shares of observed daily download events.}
+    \label{tab:pandas-adoption}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/pandas_minor_version_shares.pgf}}
+    \caption{Distribution of \texttt{pandas} downloads by minor version
+    from April 1 through October 31, 2026.}
+    \label{fig:pandas-series}
+\end{figure}
+
+\Needspace{8\baselineskip}
+The yanked release 3.0.4 illustrates the effect of withdrawal; its share was
+22.74\% on day~1 but only 0.15\% by day~7, consistent with unpinned installers
+skipping yanked versions while exact pins could still retrieve it. Release
+3.1.0, the first of a new minor series, opened slightly lower than the 3.0.x
+patch releases and reached 25\% on day~2 rather than day~1, although only ten
+days were observed before the window closed.
+
+Figure~\ref{fig:pandas-series} groups versions into minor series and shows
+each series' share of downloads across the 214-day period. Over the window,
+the 3.x major version grew from 25.9\% to 33.3\% of daily downloads, yet
+2.x still accounted for 54.5\% and 1.x for 12.0\% on October 31. On that day
+the single largest series was 2.2 (26.1\%), ahead of the newer release of 3.1
+(23.4\%) and 2.3 (20.4\%). This persistence of older series, more than a year
+after pandas 3.0 was released, indicates that a major update release can still
+leave a large share of download activity on the previous major version.
+
+
+
+Something to note, however, is that the measurements share the limitations described for the cryptography pakcage.
+They count package-file downloads rather than unique users or confirmed
+upgrades, and the PyPI logging transition during the study period applies
+equally to these data.
+
+
+% Cross-Package Comparison
+\subsection{Cross-Package Comparison}
+
+Table~\ref{tab:cross-package-comparison} summarizes the release adoption results for NumPy, Cryptography, Transformers, and Pandas. Although all four packages were evaluated using observed PyPI download shares, their release frequencies and observation windows differed.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Package} &
+        \textbf{Releases} &
+        \textbf{Reached 25\%} &
+        \textbf{Reached 50\%} \\
+        \midrule
+        NumPy         & 7  & 5 & 0 \\
+        Cryptography  & 8  & 8 & 8 \\
+        Transformers  & 23 & 6 & 0 \\
+        Pandas        & 4  & 4 & 0 \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2pt}
+    \caption{Comparison of release-specific download-share
+    thresholds across the selected PyPI packages.}
+    \label{tab:cross-package-comparison}
+
+    \footnotesize
+    \textit{Note:} Only tracked releases with at least one
+    complete post-release day are counted. Transformers had
+    36 identified stable releases, of which 23 had at least
+    one complete day of observations. The yanked Pandas
+    release 3.0.4 is excluded. Thresholds represent the first
+    complete UTC day reaching the specified download share
+    within each release's analysis window.
+\end{table}
+
+The results indicate substantial differences in release-specific download adoption. All eight analyzed Cryptography releases reached 50\% of observed daily downloads, although the time required varied between releases. In contrast, none of the analyzed NumPy, Transformers, or Pandas releases reached the 50\% threshold within their respective observation windows.
+
+All four tracked Pandas releases reached the 25\% threshold, compared to five of seven NumPy releases and six of 23 Transformers releases. However, the different observation-window lengths limit direct comparisons of these results.
+
+These findings suggest that new versions gain download share at different rates across packages. However, the differences should not be interpreted as evidence of different developer upgrade behavior. Release frequency, observation-window length, dependency constraints, logging behavior, and automated download activity may influence the measured shares. The results demonstrate that package adoption patterns cannot be explained solely by the availability of a newer release.
+
+% --------------------------------------------------
+% Problems, Limitations, and Interpretation
+% --------------------------------------------------
+\section{Problems, Limitations, and Interpretation}
+
+% Challenges and Limitations
+\subsection{Challenges and Limitations}
+
+One of the main challenges was working with the size of the PyPI download dataset. Querying large periods of download activity through Google BigQuery can require scanning significant amounts of data, increasing query costs. To address this, we restricted queries to selected packages and observation windows. We also used BigQuery dry runs and configurable scan limits to estimate query costs before execution \cite{bigquery_costs}.
+
+Another challenge was identifying appropriate release periods for comparing version adoption. Python packages release new versions at different frequencies, and some releases occur shortly after one another. This can make it difficult to determine whether a version had enough time to gain download share before another release became available. To address this, we used release dates from PyPI to define observation windows and limit comparisons when a newer stable release occurred.
+
+Data quality also presented challenges. Our earlier exploration showed that joining download records to distribution metadata using only the project name and version could duplicate records because a single release may contain multiple distribution artifacts. To avoid inflating download totals, the primary adoption analysis aggregated download events directly from the download records without requiring this metadata join.
+
+A limitation of the dataset is that a download does not necessarily represent a unique developer, installation, or actual use. Automated builds, CI/CD pipelines, and mirrors can generate repeated downloads, while caches and private distribution systems can hide activity from PyPI. Historical logging gaps may also affect comparisons across different periods \cite{pypi}. As a result, the observed download counts cannot be treated as a direct measurement of the number of users adopting a version.
+
+% Interpretation
+\subsection{Interpretation}
+
+The results demonstrate that the availability of a new package release does not necessarily result in an immediate shift in the majority of observed downloads. Although new versions generally gained download share shortly after release, the extent and timing of that shift varied across packages. All eight analyzed Cryptography releases reached the 50\% threshold within their observed release windows, while none of the analyzed NumPy, Transformers, or Pandas releases reached that threshold. This suggests that release adoption patterns differ across the selected packages.
+
+One consistent finding across all four packages was the continued download activity associated with older versions. NumPy, Transformers, and Pandas retained substantial download shares across multiple version series, even after newer releases became available. Cryptography also demonstrated continued downloads of earlier releases, despite newer versions reaching a majority download share. These patterns may reflect compatibility requirements, pinned dependencies, or automated installation environments. However, the collected records do not provide sufficient information to determine the specific causes of these behaviors.
+
+Differences in release frequency and observation windows also affect how the results should be interpreted. Some releases were superseded within days, limiting the time available to reach adoption thresholds. Furthermore, reaching a threshold on one day does not necessarily indicate sustained adoption. As a result, the threshold measurements describe observed download activity within the available windows rather than the eventual adoption of each release.
+
+Finally, PyPI download records do not directly represent unique developers, successful installations, or actual software usage. Automated downloads and other distribution mechanisms can influence the observed counts. Despite these limitations, the analysis provides useful evidence of how download activity changes following software releases. Overall, the findings indicate that version transitions are not uniform across packages and that older versions can remain an important part of package distribution long after newer versions become available.
+
+% --------------------------------------------------
+% Future Work
+\section{Future Work}
+% --------------------------------------------------
+
+Future work could expand the analysis to additional Python packages and longer observation periods. Our project focused on four packages: NumPy, Transformers, Cryptography, and Pandas. Including packages from different categories, such as web development, machine learning, and data science, could help determine whether similar adoption patterns occur across the broader Python ecosystem.
+
+Another improvement would be to investigate the factors that influence version adoption. For example, future analysis could compare major, minor, and patch releases to determine whether the type of update affects how quickly a new version gains download share. Release notes, dependency requirements, and compatibility changes could also provide additional context for explaining why some versions are adopted more quickly than others.
+
+% --------------------------------------------------
+% Team Contributions
+% --------------------------------------------------
+\section{Team Contributions}
+\begin{itemize}
+    \item \textbf{Alan Saucer (NumPy):} Developed baseline version adoption analysis using Python and Google BigQuery. Implemented scripts to retrieve release information from PyPI, query and aggregate download records, and calculate daily adoption percentages and adoption thresholds. Added BigQuery dry runs and scan limits to control query costs. Generated graphs and statistical summaries to examine adoption trends across releases. Organized the collected datasets, SQL queries, and analysis results to support reproducibility.
+    \item \textbf{Casey Collins (Transformers):} Analyzed 36 stable Transformers releases using 620.7 million PyPI download records from April 1 through October 31, 2026, collected with Python and Google BigQuery. Adapted the release-window method for a package that releases about every six days, calculating day-1 and day-7 download shares and days to the 25\% threshold. Built the stacked version-group visualization with seven-day averaging. Identified the gradual shift from 4.x to 5.x and the persistence of version 5.5, and documented the limits of short observation windows.
+    \item \textbf{Greyson Wright (Cryptography):} Analyzed 214 days of PyPI download activity across eight stable Cryptography releases using Python and Google BigQuery. Implemented data collection and validation procedures, calculated release adoption metrics and thresholds, and generated comparative visualizations. Examined adoption trends, release supersession, and continued downloads of older versions. Documented limitations and retained analysis artifacts for reproducibility.
+    \item \textbf{Hari Naicker (Pandas):} Developed script to access BigQuery data on PyPI download activity pertaining to the pandas package. Downloaded data corresponding to the working window the group set for the project scope and created additional scripts to analyze the data. Examined download history as well as adoption metrics for the different version of pandas released during this time and documented the discoveries as well as limitations in data collection for reference. 
+\end{itemize}
+
+% --------------------------------------------------
+% Reproducibility and Project Artifacts
+% --------------------------------------------------
+\section*{Reproducibility and Project Artifacts}
+
+\textbf{Repository:} \url{https://github.com/PiSaucer/CS545-Project}
+
+The source code and collected results for this project are available in our GitHub repository. The repository contains the Python scripts used to collect and analyze PyPI download records, SQL queries used with Google BigQuery, and generated datasets and visualizations for the selected packages.
+
+The repository is organized into package-specific directories: \texttt{asaucer/} for NumPy, \texttt{ccollins/} for Transformers, \texttt{gwright/} for Cryptography, and \texttt{hnaicker/} for Pandas. To support reproducibility, the collected download data was saved in CSV files, while release information and analysis metadata were stored in JSON files. This allows the saved results and visualizations to be examined or regenerated without repeating the original BigQuery queries.
+
+% --------------------------------------------------
+% References
+% --------------------------------------------------
+\bibliographystyle{plain}
+\bibliography{references}
+
+% --------------------------------------------------
+% Appendix
+% --------------------------------------------------
+\appendix
+\listoffigures
+
+% =============================================================================
+% End of final
+% =============================================================================
+\end{document}
